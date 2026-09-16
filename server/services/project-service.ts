@@ -1,9 +1,10 @@
-import { and, desc, eq, isNull, sql } from "drizzle-orm";
+import { and, desc, eq, inArray, isNull, sql } from "drizzle-orm";
 
 import { db } from "@/db";
 import {
   auditLogs,
   environments,
+  flags,
   projectMembers,
   projects,
   type Environment,
@@ -264,3 +265,105 @@ export async function archiveProject(input: {
 
   return before.slug;
 }
+
+export interface WorkspaceOverview {
+  totalProjects: number;
+  totalFlags: number;
+  totalEnvironments: number;
+  recentActivityCount: number;
+  projects: Array<
+    ProjectSummary & {
+      flagCount: number;
+      environmentCount: number;
+    }
+  >;
+  recentActivity: Array<{
+    id: number;
+    projectId: string;
+    projectName: string;
+    projectSlug: string;
+    actorEmail: string | null;
+    action: string;
+    resourceLabel: string | null;
+    environmentKey: string | null;
+    createdAt: Date;
+  }>;
+}
+
+export async function getWorkspaceOverviewForUser(userId: string): Promise<WorkspaceOverview> {
+  const userProjects = await listProjectsForUser(userId);
+
+  if (userProjects.length === 0) {
+    return {
+      totalProjects: 0,
+      totalFlags: 0,
+      totalEnvironments: 0,
+      recentActivityCount: 0,
+      projects: [],
+      recentActivity: [],
+    };
+  }
+
+  const projectIds = userProjects.map((p) => p.id);
+
+  // Flags count per project
+  const flagCountRows = await db
+    .select({
+      projectId: flags.projectId,
+      count: sql<number>`count(*)::int`,
+    })
+    .from(flags)
+    .where(inArray(flags.projectId, projectIds))
+    .groupBy(flags.projectId);
+
+  const flagCounts = new Map(flagCountRows.map((r) => [r.projectId, r.count]));
+  const totalFlags = flagCountRows.reduce((acc, r) => acc + r.count, 0);
+
+  // Environments count per project
+  const envCountRows = await db
+    .select({
+      projectId: environments.projectId,
+      count: sql<number>`count(*)::int`,
+    })
+    .from(environments)
+    .where(inArray(environments.projectId, projectIds))
+    .groupBy(environments.projectId);
+
+  const envCounts = new Map(envCountRows.map((r) => [r.projectId, r.count]));
+  const totalEnvironments = envCountRows.reduce((acc, r) => acc + r.count, 0);
+
+  // Recent activity across user's authorized projects
+  const recentLogs = await db
+    .select({
+      id: auditLogs.id,
+      projectId: auditLogs.projectId,
+      projectName: projects.name,
+      projectSlug: projects.slug,
+      actorEmail: auditLogs.actorEmail,
+      action: auditLogs.action,
+      resourceLabel: auditLogs.resourceLabel,
+      environmentKey: auditLogs.environmentKey,
+      createdAt: auditLogs.createdAt,
+    })
+    .from(auditLogs)
+    .innerJoin(projects, eq(projects.id, auditLogs.projectId))
+    .where(inArray(auditLogs.projectId, projectIds))
+    .orderBy(desc(auditLogs.createdAt))
+    .limit(6);
+
+  const projectsWithStats = userProjects.map((p) => ({
+    ...p,
+    flagCount: flagCounts.get(p.id) ?? 0,
+    environmentCount: envCounts.get(p.id) ?? 0,
+  }));
+
+  return {
+    totalProjects: userProjects.length,
+    totalFlags,
+    totalEnvironments,
+    recentActivityCount: recentLogs.length,
+    projects: projectsWithStats,
+    recentActivity: recentLogs,
+  };
+}
+

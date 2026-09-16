@@ -59,7 +59,7 @@ export function AuthVisual() {
                 key={index}
                 initial={false}
                 animate={{
-                  backgroundColor: filled ? "var(--color-accent)" : "var(--color-surface-raised)",
+                  backgroundColor: filled ? "#111111" : "#ffffff",
                   scale: filled ? 1 : 0.85,
                 }}
                 transition={{
@@ -67,7 +67,9 @@ export function AuthVisual() {
                   delay: reducedMotion ? 0 : Math.abs(index - filledCount) * 0.004,
                   ease: "easeOut",
                 }}
-                className="aspect-square rounded-[3px]"
+                className={`aspect-square rounded-[3px] border ${
+                  filled ? "border-[#111111]" : "border-[#e5e7eb]"
+                }`}
               />
             );
           })}
@@ -85,7 +87,7 @@ export function AuthVisual() {
           >
             {phase.caption}
           </motion.span>
-          <span className="text-accent">{phase.percent}%</span>
+          <span className="font-semibold text-[#111111]">{phase.percent}%</span>
         </div>
       </div>
 
@@ -95,7 +97,7 @@ export function AuthVisual() {
             key={point.text}
             className="flex items-center gap-2.5 text-[13px] text-text-secondary"
           >
-            <point.icon aria-hidden="true" className="size-4 text-accent" />
+            <point.icon aria-hidden="true" className="size-4 text-[#111111]" />
             {point.text}
           </li>
         ))}

@@ -17,7 +17,7 @@ export default async function ProjectsPage() {
   const projects = await listProjectsForUser(user.id);
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10">
+    <div className="w-full px-6 py-8 lg:px-8">
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-xl font-semibold tracking-tight">Projects</h1>

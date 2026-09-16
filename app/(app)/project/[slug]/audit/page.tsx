@@ -54,9 +54,9 @@ export default async function AuditLogPage({
 
   return (
     <div>
-      <div>
-        <h1 className="text-lg font-semibold tracking-tight">Audit log</h1>
-        <p className="mt-1 text-[13px] text-text-muted">
+      <div className="border-b border-[#e5e7eb] pb-5">
+        <h1 className="text-xl font-[600] tracking-tight text-[#111111]">Audit log</h1>
+        <p className="mt-1 text-[13px] text-[#6b7280]">
           Append-only record of configuration changes — entries can&apos;t be edited or removed.
         </p>
       </div>

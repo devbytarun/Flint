@@ -20,7 +20,7 @@ export default function RegisterPage() {
 
       <p className="mt-6 text-[13px] text-text-secondary">
         Already have an account?{" "}
-        <Link href="/login" className="font-medium text-accent hover:underline">
+        <Link href="/login" className="font-semibold text-[#111111] hover:underline">
           Sign in
         </Link>
       </p>

@@ -1,16 +1,10 @@
 "use client";
 
-import { LayoutGrid, ScrollText, Settings2, Flag, KeyRound } from "lucide-react";
+import { Flag, KeyRound, LayoutGrid, ScrollText, Settings2 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 import { cn } from "@/lib/utils";
-
-/**
- * Project workspace navigation. Renders as a left sidebar ≥1024px and as
- * horizontal tabs below that — same component so order/labels never drift
- * (DESIGN.md §14).
- */
 
 export function projectNavItems(slug: string) {
   return [
@@ -27,64 +21,67 @@ export function ProjectNav({ slug }: { slug: string }) {
   const items = projectNavItems(slug);
 
   function isActive(href: string): boolean {
-    return pathname === href;
+    if (href === `/project/${slug}`) {
+      return pathname === href;
+    }
+    return pathname.startsWith(href);
   }
 
   return (
     <>
-      {/* Sidebar ≥1024px */}
-      <nav
-        aria-label="Project"
-        className="sticky top-14 hidden h-[calc(100svh-3.5rem)] w-52 shrink-0 border-r border-border-subtle py-6 pr-3 lg:block"
+      {/* Desktop Sidebar (w-60 width, sticky under headers, clean docked border) */}
+      <aside
+        aria-label="Project Sidebar"
+        className="sticky top-[104px] hidden h-[calc(100vh-6.5rem)] w-60 shrink-0 border-r border-[#e5e7eb] px-4 py-6 lg:block"
       >
-        <ul className="space-y-0.5">
-          {items.map((item) => (
-            <li key={item.href}>
-              <Link
-                href={item.href}
-                aria-current={isActive(item.href) ? "page" : undefined}
-                className={cn(
-                  "relative flex items-center gap-2.5 rounded-md px-3 py-2 text-[13px] font-medium transition-colors",
-                  isActive(item.href)
-                    ? "bg-surface-raised text-text-primary"
-                    : "text-text-secondary hover:bg-surface-raised/60 hover:text-text-primary",
-                )}
-              >
-                {isActive(item.href) ? (
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-y-1.5 left-0 w-0.5 rounded-full bg-accent"
-                  />
-                ) : null}
-                <item.icon aria-hidden="true" className="size-4 opacity-80" />
-                {item.label}
-              </Link>
-            </li>
-          ))}
+        <ul className="space-y-1">
+          {items.map((item) => {
+            const active = isActive(item.href);
+            return (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  aria-current={active ? "page" : undefined}
+                  className={cn(
+                    "flex items-center gap-2.5 rounded-[6px] px-3 py-2 text-[13px] font-[500] transition-colors",
+                    active
+                      ? "bg-[#111111] font-semibold text-white shadow-xs"
+                      : "text-[#374151] hover:bg-[#f8f9fa] hover:text-[#111111]",
+                  )}
+                >
+                  <item.icon aria-hidden="true" className={cn("size-4", active ? "text-white" : "text-[#6b7280]")} />
+                  <span>{item.label}</span>
+                </Link>
+              </li>
+            );
+          })}
         </ul>
-      </nav>
+      </aside>
 
-      {/* Tabs <1024px */}
+      {/* Mobile Horizontal Tabs */}
       <nav
-        aria-label="Project"
-        className="flex items-center gap-1 overflow-x-auto border-b border-border-subtle pb-2 lg:hidden"
+        aria-label="Project Navigation"
+        className="flex items-center gap-1 overflow-x-auto border-b border-[#e5e7eb] py-2 lg:hidden"
       >
-        {items.map((item) => (
-          <Link
-            key={item.href}
-            href={item.href}
-            aria-current={isActive(item.href) ? "page" : undefined}
-            className={cn(
-              "flex shrink-0 items-center gap-1.5 rounded-md px-3 py-1.5 text-[13px] font-medium transition-colors",
-              isActive(item.href)
-                ? "bg-surface-raised text-text-primary"
-                : "text-text-secondary hover:bg-surface-raised/60 hover:text-text-primary",
-            )}
-          >
-            <item.icon aria-hidden="true" className="size-3.5 opacity-80" />
-            {item.label}
-          </Link>
-        ))}
+        {items.map((item) => {
+          const active = isActive(item.href);
+          return (
+            <Link
+              key={item.href}
+              href={item.href}
+              aria-current={active ? "page" : undefined}
+              className={cn(
+                "flex shrink-0 items-center gap-1.5 rounded-[6px] px-3 py-1.5 text-[13px] font-[500] transition-colors",
+                active
+                  ? "bg-[#111111] font-semibold text-white shadow-xs"
+                  : "text-[#374151] hover:bg-[#f8f9fa] hover:text-[#111111]",
+              )}
+            >
+              <item.icon aria-hidden="true" className={cn("size-3.5", active ? "text-white" : "text-[#6b7280]")} />
+              <span>{item.label}</span>
+            </Link>
+          );
+        })}
       </nav>
     </>
   );

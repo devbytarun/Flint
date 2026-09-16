@@ -28,8 +28,8 @@ export function Switch({
       disabled={disabled}
       onClick={onToggle}
       className={cn(
-        "relative h-6 w-11 shrink-0 cursor-pointer rounded-full transition-colors duration-150",
-        checked ? "bg-success/80" : "bg-border-strong",
+        "inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full p-0.5 transition-colors duration-200 ease-in-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+        checked ? "bg-success" : "bg-border-strong",
         disabled && "cursor-not-allowed opacity-50",
         className,
       )}
@@ -37,8 +37,8 @@ export function Switch({
       <span
         aria-hidden="true"
         className={cn(
-          "absolute top-0.5 size-5 rounded-full bg-canvas transition-transform duration-150 ease-out",
-          checked ? "translate-x-[22px]" : "translate-x-0.5",
+          "pointer-events-none inline-block size-5 rounded-full bg-white shadow-sm ring-0 transition-transform duration-200 ease-in-out",
+          checked ? "translate-x-5" : "translate-x-0",
         )}
       />
     </button>

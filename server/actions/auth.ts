@@ -75,7 +75,7 @@ export async function registerAction(
   }
 
   await establishSession(result.userId);
-  redirect("/projects");
+  redirect("/");
 }
 
 export async function loginAction(
@@ -113,7 +113,7 @@ export async function loginAction(
   }
 
   await establishSession(result.userId);
-  redirect("/projects");
+  redirect("/");
 }
 
 export async function logoutAction(): Promise<void> {

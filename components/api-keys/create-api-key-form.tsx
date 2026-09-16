@@ -78,7 +78,7 @@ export function CreateApiKeyForm({
               defaultValue={environments[0]?.id}
               disabled={pending || Boolean(revealed)}
               aria-label="Key environment"
-              className="h-9.5 w-full cursor-pointer rounded-md border border-border bg-surface px-2 text-sm transition-colors hover:border-border-strong"
+              className="h-10 w-full cursor-pointer rounded-md border border-border bg-surface px-3 text-sm transition-colors hover:border-border-strong focus:border-accent/60 focus:outline-none"
             >
               {environments.map((env) => (
                 <option key={env.id} value={env.id}>

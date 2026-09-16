@@ -16,7 +16,7 @@ export default function LoginPage() {
 
       <p className="mt-6 text-[13px] text-text-secondary">
         New to Flint?{" "}
-        <Link href="/register" className="font-medium text-accent hover:underline">
+        <Link href="/register" className="font-semibold text-[#111111] hover:underline">
           Create an account
         </Link>
       </p>

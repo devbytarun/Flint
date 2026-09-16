@@ -1,4 +1,4 @@
-import { Flag } from "lucide-react";
+import { Flag, Plus } from "lucide-react";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 
@@ -9,7 +9,7 @@ import { getCurrentUser } from "@/server/auth/current-user";
 import { getProjectContext } from "@/server/services/project-service";
 import { listFlagsWithEnvironments } from "@/server/services/flag-service";
 
-export const metadata = { title: "Flags" };
+export const metadata = { title: "Flags · Flint" };
 
 export default async function FlagsPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -37,16 +37,20 @@ export default async function FlagsPage({ params }: { params: Promise<{ slug: st
 
   return (
     <div>
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      {/* Header Row with natural alignment */}
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#e5e7eb] pb-5">
         <div>
-          <h1 className="text-lg font-semibold tracking-tight">Feature flags</h1>
-          <p className="mt-1 text-[13px] text-text-muted">
+          <h1 className="text-xl font-[600] tracking-tight text-[#111111]">Feature flags</h1>
+          <p className="mt-1 text-[13px] text-[#6b7280]">
             State per environment. Open a flag for rollout and targeting.
           </p>
         </div>
         {context.canManage ? (
           <Link href={`/project/${slug}/flags/new`}>
-            <Button size="sm">New flag</Button>
+            <Button size="sm" className="h-9 px-3.5">
+              <Plus className="size-3.5" />
+              <span>New flag</span>
+            </Button>
           </Link>
         ) : null}
       </div>
@@ -54,7 +58,7 @@ export default async function FlagsPage({ params }: { params: Promise<{ slug: st
       <div className="mt-6">
         {rows.length === 0 ? (
           <EmptyState
-            icon={<Flag aria-hidden="true" className="size-7" />}
+            icon={<Flag aria-hidden="true" className="size-5 text-[#111111]" />}
             title="No flags yet"
             description="Flags start disabled in every environment. Flip them per environment when you're ready to ship."
             action={

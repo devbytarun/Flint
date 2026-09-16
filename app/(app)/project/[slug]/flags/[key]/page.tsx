@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
+import { ArrowLeft } from "lucide-react";
 
 import { FlagConfigEditor as ConfigEditor } from "@/components/flags/config-editor";
 import { Playground } from "@/components/flags/playground";
@@ -63,6 +64,13 @@ export default async function FlagDetailPage({
   return (
     <div className="space-y-6">
       <div>
+        <Link
+          href={`/project/${slug}/flags`}
+          className="mb-3 inline-flex items-center gap-1.5 text-[13px] text-text-secondary hover:text-text-primary transition-colors"
+        >
+          <ArrowLeft className="size-3.5" />
+          <span>Back to flags</span>
+        </Link>
         <h2 className="font-mono text-lg font-semibold tracking-tight text-accent">
           {found.flag.key}
         </h2>
@@ -121,13 +129,6 @@ export default async function FlagDetailPage({
           </div>
         </Card>
       </div>
-
-      <Link
-        href={`/project/${slug}/flags`}
-        className="inline-block text-[13px] text-text-secondary hover:text-text-primary"
-      >
-        ← Back to flags
-      </Link>
     </div>
   );
 }

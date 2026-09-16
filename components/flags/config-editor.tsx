@@ -7,7 +7,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/field";
 import { Switch } from "@/components/ui/switch";
-import { RolloutBar } from "@/components/ui/rollout-bar";
 import type { TargetingOperator } from "@/lib/evaluation";
 import { updateFlagConfigAction, type FlagFormState } from "@/server/actions/flags";
 
@@ -254,23 +253,31 @@ export function FlagConfigEditor({
                   <span className="font-mono text-[13px] text-text-muted">%</span>
                 </div>
               </div>
-              <input
-                id={`rollout-${envId}`}
-                type="range"
-                min={0}
-                max={100}
-                step={1}
-                value={draft.rolloutPercent}
-                onChange={(event) =>
-                  setDrafts((previous) => ({
-                    ...previous,
-                    [envId]: { ...previous[envId], rolloutPercent: Number(event.target.value) },
-                  }))
-                }
-                aria-valuetext={`${draft.rolloutPercent} percent`}
-                className="mt-3 h-1.5 w-full cursor-pointer accent-[var(--color-accent)]"
-              />
-              <RolloutBar percent={draft.rolloutPercent} className="mt-3" />
+              <div className="mt-4">
+                <input
+                  id={`rollout-${envId}`}
+                  type="range"
+                  min={0}
+                  max={100}
+                  step={1}
+                  value={draft.rolloutPercent}
+                  onChange={(event) =>
+                    setDrafts((previous) => ({
+                      ...previous,
+                      [envId]: { ...previous[envId], rolloutPercent: Number(event.target.value) },
+                    }))
+                  }
+                  aria-valuetext={`${draft.rolloutPercent} percent`}
+                  className="h-2 w-full cursor-pointer rounded-full bg-[#e5e7eb] accent-[#3b82f6]"
+                />
+                <div className="mt-1.5 flex justify-between font-mono text-[10px] text-text-muted tabular">
+                  <span>0%</span>
+                  <span>25%</span>
+                  <span>50%</span>
+                  <span>75%</span>
+                  <span>100%</span>
+                </div>
+              </div>
               <p className="mt-2 text-xs text-text-muted">
                 Users without a matching rule are bucketed deterministically — raising this never
                 removes anyone already included.
@@ -346,7 +353,7 @@ export function FlagConfigEditor({
                         d.rules[index].operator = event.target.value as TargetingOperator;
                       })
                     }
-                    className="h-9.5 cursor-pointer rounded-md border border-border bg-surface px-2 text-[13px] transition-colors hover:border-border-strong"
+                    className="h-10 cursor-pointer rounded-md border border-border bg-surface px-2.5 text-[13px] transition-colors hover:border-border-strong focus:border-accent/60 focus:outline-none"
                   >
                     {OPERATORS.map((op) => (
                       <option key={op} value={op}>

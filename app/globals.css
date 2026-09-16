@@ -6,39 +6,53 @@
  */
 @theme {
   /* Surfaces */
-  --color-canvas: #09090b;
-  --color-surface: #101012;
-  --color-surface-raised: #16161a;
-  --color-overlay: #1d1d22;
+  --color-canvas: #ffffff;
+  --color-surface: #f5f5f5;
+  --color-surface-soft: #f8f9fa;
+  --color-surface-raised: #ffffff;
+  --color-surface-strong: #e5e7eb;
+  --color-surface-dark: #101010;
+  --color-surface-dark-elevated: #1a1a1a;
+  --color-overlay: #ffffff;
 
   /* Borders */
-  --color-border-subtle: #1f1f24;
-  --color-border: #2a2a31;
-  --color-border-strong: #3a3a44;
+  --color-border-subtle: #f3f4f6;
+  --color-border: #e5e7eb;
+  --color-border-strong: #d1d5db;
 
-  /* Text */
-  --color-text-primary: #fafafa;
-  --color-text-secondary: #a1a1aa;
-  --color-text-muted: #62626d;
+  /* Text / Ink */
+  --color-text-primary: #111111;
+  --color-text-body: #374151;
+  --color-text-secondary: #4b5563;
+  --color-text-muted: #6b7280;
+  --color-text-muted-soft: #898989;
+  --color-text-on-dark: #ffffff;
+  --color-text-on-dark-soft: #a1a1aa;
 
-  /* Semantic */
-  --color-accent: #f59e0b;
-  --color-accent-hover: #d97706;
-  --color-accent-muted: #451a03;
-  --color-success: #34d399;
-  --color-danger: #f87171;
-  --color-warning: #fbbf24;
-  --color-info: #60a5fa;
+  /* Semantic / Accents */
+  --color-accent: #3b82f6;
+  --color-accent-hover: #2563eb;
+  --color-accent-muted: #dbeafe;
+  --color-success: #10b981;
+  --color-danger: #ef4444;
+  --color-warning: #f59e0b;
+  --color-info: #3b82f6;
 
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-sans: var(--font-geist-sans), Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-geist-mono), "JetBrains Mono", ui-monospace, monospace;
 
-  --radius-card: 10px;
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-card: 12px;
   --radius-overlay: 12px;
+  --radius-mockup: 16px;
+  --radius-pill: 9999px;
 
-  /* The only two shadows in the system (borders do the rest). */
-  --shadow-pop: 0 8px 24px rgb(0 0 0 / 0.45);
-  --shadow-modal: 0 16px 48px rgb(0 0 0 / 0.6);
+  /* Elevation (Subtle, non-distracting) */
+  --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.05);
+  --shadow-mockup: 0 12px 32px rgba(0, 0, 0, 0.08);
 
   /* Motion */
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
@@ -56,12 +70,12 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid #111111;
   outline-offset: 2px;
 }
 
 ::selection {
-  background: rgba(245, 158, 11, 0.25);
+  background: rgba(17, 17, 17, 0.12);
 }
 
 * {
@@ -179,12 +193,102 @@ body {
   animation: flint-fade-out 100ms ease-in forwards;
 }
 
+.flint-dialog {
+  transform: translate(-50%, -50%);
+}
+
 .flint-dialog[data-state="open"] {
-  animation: flint-dialog-in 160ms var(--ease-out-quart);
+  animation: flint-dialog-in 160ms var(--ease-out-quart) forwards;
 }
 
 .flint-dialog[data-state="closed"] {
   animation: flint-dialog-out 100ms ease-in forwards;
+}
+
+/* ------------------------------------------------------------------ */
+/* Flint Design System — Display Typography & Clean Surfaces         */
+/* ------------------------------------------------------------------ */
+
+.display-xl {
+  font-size: 64px;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -2px;
+}
+
+.display-lg {
+  font-size: 48px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -1.5px;
+}
+
+.display-md {
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -1px;
+}
+
+.display-sm {
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+}
+
+.title-lg {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.3px;
+}
+
+.title-md {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.title-sm {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.body-md {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--color-text-body);
+}
+
+.body-sm {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--color-text-body);
+}
+
+.caption {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--color-text-muted);
+}
+
+/* Subtle elevation cards */
+.flint-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+}
+
+.flint-mockup {
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-mockup);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
 }
 
 /* ------------------------------------------------------------------ */
@@ -199,3 +303,5 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+

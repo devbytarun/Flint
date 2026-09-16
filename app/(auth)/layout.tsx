@@ -19,7 +19,7 @@ export default async function AuthLayout({ children }: { children: ReactNode }) 
       <aside className="relative hidden w-1/2 flex-col justify-between border-r border-border-subtle bg-surface px-12 py-10 lg:flex xl:px-16">
         <Logo />
         <div
-          className="absolute inset-x-0 top-0 h-64 bg-gradient-to-b from-accent/[0.04] to-transparent"
+          className="absolute inset-x-0 top-0 h-64 bg-gradient-to-b from-black/[0.02] to-transparent"
           aria-hidden="true"
         />
         <div className="relative mt-14 flex flex-1 items-center">

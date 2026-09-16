@@ -27,10 +27,10 @@ export default async function ApiKeysPage({ params }: { params: Promise<{ slug: 
   ]);
 
   return (
-    <div className="max-w-3xl">
-      <div>
-        <h1 className="text-lg font-semibold tracking-tight">API keys</h1>
-        <p className="mt-1 text-[13px] text-text-muted">
+    <div className="max-w-4xl">
+      <div className="border-b border-[#e5e7eb] pb-5">
+        <h1 className="text-xl font-[600] tracking-tight text-[#111111]">API keys</h1>
+        <p className="mt-1 text-[13px] text-[#6b7280]">
           Keys are scoped to a single environment and can only evaluate flags — they never modify
           configuration.
         </p>

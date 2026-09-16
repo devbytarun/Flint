@@ -22,7 +22,9 @@ export default async function ProjectSettingsPage({
 
   return (
     <div className="max-w-2xl space-y-6">
-      <h1 className="text-lg font-semibold tracking-tight">Settings</h1>
+      <div className="border-b border-[#e5e7eb] pb-5">
+        <h1 className="text-xl font-[600] tracking-tight text-[#111111]">Settings</h1>
+      </div>
 
       <Card>
         <h2 className="font-medium">General</h2>

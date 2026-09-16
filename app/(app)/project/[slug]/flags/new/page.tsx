@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 
 import { CreateFlagForm } from "@/components/flags/create-flag-form";
 import { Card } from "@/components/ui/card";
@@ -10,6 +11,13 @@ export default async function NewFlagPage({ params }: { params: Promise<{ slug: 
 
   return (
     <div className="mx-auto max-w-md">
+      <Link
+        href={`/project/${slug}/flags`}
+        className="mb-3 inline-flex items-center gap-1.5 text-[13px] text-text-secondary hover:text-text-primary transition-colors"
+      >
+        <ArrowLeft className="size-3.5" />
+        <span>Back to flags</span>
+      </Link>
       <Card>
         <h2 className="text-lg font-semibold tracking-tight">Create a flag</h2>
         <p className="mt-1 text-sm text-text-secondary">It starts disabled in every environment.</p>
@@ -17,11 +25,6 @@ export default async function NewFlagPage({ params }: { params: Promise<{ slug: 
           <CreateFlagForm slug={slug} />
         </div>
       </Card>
-      <p className="mt-4 text-center text-[13px] text-text-secondary">
-        <Link href={`/project/${slug}/flags`} className="hover:text-text-primary">
-          ← Back to flags
-        </Link>
-      </p>
     </div>
   );
 }

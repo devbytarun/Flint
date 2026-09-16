@@ -39,7 +39,7 @@ export function DialogContent({
       <DialogPrimitive.Content
         style={{ "--dialog-w": `${width}px` } as CSSProperties}
         className={cn(
-          "flint-dialog fixed left-1/2 top-1/2 z-50 w-full max-w-[min(92vw,var(--dialog-w))] rounded-[var(--radius-overlay)] border border-border-subtle bg-surface p-6 shadow-modal outline-none",
+          "flint-dialog fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-full max-w-[min(92vw,var(--dialog-w))] rounded-[var(--radius-overlay)] border border-border-subtle bg-surface p-6 shadow-modal outline-none",
         )}
       >
         <div className="flex items-start justify-between gap-4">

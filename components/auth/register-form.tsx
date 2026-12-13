@@ -17,22 +17,23 @@ export function RegisterForm() {
       {state.error ? (
         <p
           role="alert"
-          className="rounded-md border border-danger/30 bg-danger/10 px-3 py-2 text-[13px] text-danger"
+          className="rounded-[10px] border border-[#E11D48]/30 bg-[#FFF1F2] px-3.5 py-2.5 text-[14px] text-[#E11D48]"
         >
           {state.error}
         </p>
       ) : null}
 
       <div className="space-y-1.5">
-        <Label htmlFor="name">Name</Label>
+        <Label htmlFor="name">Full Name</Label>
         <Input
           id="name"
           name="name"
           autoComplete="name"
           required
-          placeholder="Ada Lovelace"
+          placeholder="Alice Caroline"
           defaultValue={state.values?.name}
           invalid={Boolean(state.fieldErrors?.name)}
+          className="h-11 rounded-[10px]"
         />
         <FieldError messages={state.fieldErrors?.name} />
       </div>
@@ -48,6 +49,7 @@ export function RegisterForm() {
           placeholder="you@company.com"
           defaultValue={state.values?.email}
           invalid={Boolean(state.fieldErrors?.email)}
+          className="h-11 rounded-[10px]"
         />
         <FieldError messages={state.fieldErrors?.email} />
       </div>
@@ -63,12 +65,17 @@ export function RegisterForm() {
           minLength={10}
           placeholder="At least 10 characters"
           invalid={Boolean(state.fieldErrors?.password)}
+          className="h-11 rounded-[10px]"
         />
         <FieldError messages={state.fieldErrors?.password} />
       </div>
 
-      <Button type="submit" className="w-full" disabled={pending}>
-        {pending ? "Creating account…" : "Create account"}
+      <Button
+        type="submit"
+        disabled={pending}
+        className="mt-2 h-11 w-full rounded-full bg-[#091124] text-[14px] font-semibold text-white hover:bg-[#1D63FF]"
+      >
+        {pending ? "Creating account…" : "Create Account"}
       </Button>
     </form>
   );

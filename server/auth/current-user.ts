@@ -1,7 +1,6 @@
 import { cookies } from "next/headers";
 
 import { SESSION_COOKIE_NAME } from "./cookies";
-import { validateSession } from "./session";
 
 /**
  * Resolve the authenticated user for the current request.
@@ -15,6 +14,10 @@ export async function getCurrentUser(): Promise<{
   name: string;
 } | null> {
   const cookieStore = await cookies();
-  const result = await validateSession(cookieStore.get(SESSION_COOKIE_NAME)?.value);
+  const rawToken = cookieStore.get(SESSION_COOKIE_NAME)?.value;
+  if (!rawToken || !process.env.DATABASE_URL) return null;
+
+  const { validateSession } = await import("./session");
+  const result = await validateSession(rawToken);
   return result?.user ?? null;
 }

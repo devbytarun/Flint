@@ -4,6 +4,7 @@ import { db } from "@/db";
 import {
   auditLogs,
   environments,
+  flagEnvironmentConfigs,
   flags,
   projectMembers,
   projects,
@@ -277,6 +278,16 @@ export interface WorkspaceOverview {
       environmentCount: number;
     }
   >;
+  recentFlags: Array<{
+    id: string;
+    key: string;
+    name: string;
+    projectName: string;
+    projectSlug: string;
+    productionEnabled: boolean;
+    productionRolloutPercent: number;
+    updatedAt: Date;
+  }>;
   recentActivity: Array<{
     id: number;
     projectId: string;
@@ -300,6 +311,7 @@ export async function getWorkspaceOverviewForUser(userId: string): Promise<Works
       totalEnvironments: 0,
       recentActivityCount: 0,
       projects: [],
+      recentFlags: [],
       recentActivity: [],
     };
   }
@@ -332,6 +344,35 @@ export async function getWorkspaceOverviewForUser(userId: string): Promise<Works
   const envCounts = new Map(envCountRows.map((r) => [r.projectId, r.count]));
   const totalEnvironments = envCountRows.reduce((acc, r) => acc + r.count, 0);
 
+  // Recent flags with production status for the dashboard overview table
+  const recentFlagRows = await db
+    .select({
+      id: flags.id,
+      key: flags.key,
+      name: flags.name,
+      projectName: projects.name,
+      projectSlug: projects.slug,
+      productionEnabled: flagEnvironmentConfigs.enabled,
+      productionRolloutBp: flagEnvironmentConfigs.rolloutPercentage,
+      updatedAt: flags.updatedAt,
+    })
+    .from(flags)
+    .innerJoin(projects, eq(projects.id, flags.projectId))
+    .leftJoin(
+      environments,
+      and(eq(environments.projectId, projects.id), eq(environments.key, "production")),
+    )
+    .leftJoin(
+      flagEnvironmentConfigs,
+      and(
+        eq(flagEnvironmentConfigs.flagId, flags.id),
+        eq(flagEnvironmentConfigs.environmentId, environments.id),
+      ),
+    )
+    .where(inArray(flags.projectId, projectIds))
+    .orderBy(desc(flags.updatedAt))
+    .limit(6);
+
   // Recent activity across user's authorized projects
   const recentLogs = await db
     .select({
@@ -363,6 +404,16 @@ export async function getWorkspaceOverviewForUser(userId: string): Promise<Works
     totalEnvironments,
     recentActivityCount: recentLogs.length,
     projects: projectsWithStats,
+    recentFlags: recentFlagRows.map((row) => ({
+      id: row.id,
+      key: row.key,
+      name: row.name,
+      projectName: row.projectName,
+      projectSlug: row.projectSlug,
+      productionEnabled: Boolean(row.productionEnabled),
+      productionRolloutPercent: Math.round((row.productionRolloutBp ?? 0) / 100),
+      updatedAt: row.updatedAt,
+    })),
     recentActivity: recentLogs,
   };
 }

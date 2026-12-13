@@ -1,107 +1,108 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
-import { GitBranch, ShieldCheck, Target } from "lucide-react";
-import { useEffect, useState } from "react";
+import { Plus } from "lucide-react";
+import { FlintIcon } from "@/components/brand/logo";
 
 /**
- * Auth split-screen visual: Flint's core idea — progressive rollout —
- * rendered as a 10×10 user-bucket grid filling in phases.
- * Honors prefers-reduced-motion by rendering one static state.
+ * Auth split-screen visual in pure white + cobalt + mineral stone:
+ * 3x3 rounded-square bento mosaic matching the clean editorial auth layout
+ * without purple gradients or filler hype.
  */
-
-const GRID_SIZE = 100;
-const PHASES = [
-  { percent: 10, caption: "Roll out to 10% of users" },
-  { percent: 25, caption: "Ramp to 25% when metrics look good" },
-  { percent: 60, caption: "Expand confidently to 60%" },
-] as const;
-
-const POINTS = [
-  { icon: ShieldCheck, text: "Instant kill switches" },
-  { icon: Target, text: "Target the exact users you want" },
-  { icon: GitBranch, text: "Isolated environments" },
-];
-
 export function AuthVisual() {
-  const reducedMotion = useReducedMotion();
-  const [phaseIndex, setPhaseIndex] = useState(reducedMotion ? 1 : 0);
-
-  useEffect(() => {
-    if (reducedMotion) return;
-    const timer = setInterval(() => {
-      setPhaseIndex((index) => (index + 1) % PHASES.length);
-    }, 3200);
-    return () => clearInterval(timer);
-  }, [reducedMotion]);
-
-  const phase = PHASES[phaseIndex];
-  const filledCount = Math.round((phase.percent / 100) * GRID_SIZE);
-
   return (
-    <div className="flex h-full flex-col justify-between">
-      <div>
-        <h2 className="max-w-sm text-2xl font-semibold leading-snug tracking-tight text-text-primary">
-          Ship features with control.
-        </h2>
-        <p className="mt-3 max-w-sm text-[13px] leading-relaxed text-text-secondary">
-          Progressive rollouts, precise targeting, and instant kill switches — without redeploying.
+    <div
+      aria-hidden="true"
+      className="grid h-full w-full grid-cols-3 grid-rows-3 gap-3 rounded-[24px] bg-[#F4F6FA] p-3 border border-[#E8EAEE]"
+    >
+      {/* Row 1, Col 1 — Subtle geometric grid tile */}
+      <div className="relative overflow-hidden rounded-[18px] border border-[#E2E8F0] bg-[#E8EEF8] p-4">
+        <div
+          className="absolute inset-0 opacity-60"
+          style={{
+            backgroundImage:
+              "radial-gradient(circle at 30% 30%, #CBD8EE 0, #CBD8EE 22%, transparent 23%), radial-gradient(circle at 75% 70%, #B8CBE8 0, #B8CBE8 22%, transparent 23%)",
+            backgroundSize: "56px 56px",
+          }}
+        />
+      </div>
+
+      {/* Row 1, Col 2 — Soft Sky Cobalt editorial tile */}
+      <div className="flex flex-col justify-between rounded-[18px] bg-[#DCEBFF] p-5 text-[#091124]">
+        <div
+          className="h-8 w-full opacity-35"
+          style={{
+            backgroundImage:
+              "radial-gradient(#1447E6 1px, transparent 1px)",
+            backgroundSize: "10px 10px",
+          }}
+        />
+        <p className="text-[17px] font-semibold leading-[1.28] tracking-[-0.02em]">
+          Ship dark.
+          <br />
+          Release safely.
         </p>
       </div>
 
-      {/* Bucket grid */}
-      <div aria-hidden="true" className="my-8">
-        <div className="grid w-full max-w-[300px] grid-cols-10 gap-[5px]">
-          {Array.from({ length: GRID_SIZE }, (_, index) => {
-            const filled = index < filledCount;
-            return (
-              <motion.span
-                key={index}
-                initial={false}
-                animate={{
-                  backgroundColor: filled ? "#111111" : "#ffffff",
-                  scale: filled ? 1 : 0.85,
-                }}
-                transition={{
-                  duration: reducedMotion ? 0 : 0.25,
-                  delay: reducedMotion ? 0 : Math.abs(index - filledCount) * 0.004,
-                  ease: "easeOut",
-                }}
-                className={`aspect-square rounded-[3px] border ${
-                  filled ? "border-[#111111]" : "border-[#e5e7eb]"
-                }`}
-              />
-            );
-          })}
-        </div>
+      {/* Row 1, Col 3 — Minimal architectural slate */}
+      <div className="rounded-[18px] border border-[#E2E8F0] bg-white p-4 flex flex-col justify-end">
+        <span className="font-mono text-[12px] font-medium text-[#64748B]">env: prod</span>
+        <span className="mt-1 font-mono text-[14px] font-semibold text-[#091124]">25% rollout</span>
+      </div>
 
-        <div
-          className="mt-4 flex items-baseline justify-between font-mono text-xs text-text-muted tabular"
-          style={{ maxWidth: 300 }}
-        >
-          <motion.span
-            key={`caption-${phaseIndex}`}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: reducedMotion ? 0 : 0.3 }}
-          >
-            {phase.caption}
-          </motion.span>
-          <span className="font-semibold text-[#111111]">{phase.percent}%</span>
+      {/* Row 2, Col 1 — Subtle pattern */}
+      <div className="rounded-[18px] border border-[#E2E8F0] bg-white p-4 flex flex-col justify-between">
+        <Plus className="size-4 text-[#94A3B8]" />
+        <span className="font-mono text-[12.5px] font-medium text-[#334155]">
+          SHA-256 ring
+        </span>
+      </div>
+
+      {/* Row 2, Col 2 — Center Brand Emblem Tile (Cobalt) */}
+      <div className="flex items-center justify-center rounded-[18px] bg-[#1D63FF] shadow-[0_10px_28px_rgba(29,99,255,0.22)]">
+        <div className="flex size-16 items-center justify-center rounded-[16px] bg-white/15 backdrop-blur-xs">
+          <FlintIcon className="size-9" iconClassName="fill-white" />
         </div>
       </div>
 
-      <ul className="space-y-2.5">
-        {POINTS.map((point) => (
-          <li
-            key={point.text}
-            className="flex items-center gap-2.5 text-[13px] text-text-secondary"
-          >
-            <point.icon aria-hidden="true" className="size-4 text-[#111111]" />
-            {point.text}
-          </li>
-        ))}
-      </ul>
+      {/* Row 2, Col 3 — Warm Mineral Stone statement tile */}
+      <div className="flex flex-col justify-between rounded-[18px] bg-[#F5F2E8] p-5 text-[#091124]">
+        <Plus className="size-4 text-[#64748B]" />
+        <p className="text-[16px] font-semibold leading-[1.3] tracking-[-0.02em]">
+          Instant killswitch per environment
+        </p>
+      </div>
+
+      {/* Row 3, Col 1 — Warm Mineral Stone statement tile */}
+      <div className="flex flex-col justify-between rounded-[18px] bg-[#F5F2E8] p-5 text-[#091124]">
+        <Plus className="size-4 text-[#64748B]" />
+        <p className="text-[16px] font-semibold leading-[1.3] tracking-[-0.02em]">
+          Control every rollout
+        </p>
+      </div>
+
+      {/* Row 3, Col 2 — Subtle architectural pattern */}
+      <div className="relative overflow-hidden rounded-[18px] border border-[#E2E8F0] bg-[#E8EEF8] p-4 flex items-end">
+        <div
+          className="absolute inset-0 opacity-50"
+          style={{
+            backgroundImage:
+              "linear-gradient(to right, rgba(20,71,230,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(20,71,230,0.08) 1px, transparent 1px)",
+            backgroundSize: "24px 24px",
+          }}
+        />
+        <span className="relative font-mono text-[12px] font-medium text-[#1E3A8A]">
+          Audit log ready
+        </span>
+      </div>
+
+      {/* Row 3, Col 3 — Deep Obsidian contrast tile */}
+      <div className="flex flex-col justify-between rounded-[18px] bg-[#0B1224] p-5 text-white">
+        <span className="inline-flex w-fit items-center gap-1.5 font-mono text-[12px] text-[#93C5FD]">
+          <span className="size-1.5 rounded-full bg-[#34D399]" />
+          Active
+        </span>
+        <span className="font-mono text-[13px] text-[#E2E8F0]">Zero redeploy</span>
+      </div>
     </div>
   );
 }

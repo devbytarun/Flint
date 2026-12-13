@@ -30,7 +30,7 @@ export default async function FlagDetailPage({
 
   const found = await getFlagForProject(context.project.id, key);
   if (!found) notFound();
-  // Editor state keyed by environment id.
+
   const editorEnvironments = found.configs.map((config) => ({
     id: config.id,
     key: config.environmentKey,
@@ -62,72 +62,81 @@ export default async function FlagDetailPage({
   }
 
   return (
-    <div className="space-y-6">
-      <div>
+    <div className="max-w-7xl space-y-6">
+      <div className="border-b border-[#DCE4EF] pb-5">
         <Link
           href={`/project/${slug}/flags`}
-          className="mb-3 inline-flex items-center gap-1.5 text-[13px] text-text-secondary hover:text-text-primary transition-colors"
+          className="mb-3 inline-flex items-center gap-1.5 text-[14px] font-medium text-[#475569] transition-colors hover:text-[#091124]"
         >
-          <ArrowLeft className="size-3.5" />
+          <ArrowLeft className="size-4" aria-hidden="true" />
           <span>Back to flags</span>
         </Link>
-        <h2 className="font-mono text-lg font-semibold tracking-tight text-accent">
-          {found.flag.key}
-        </h2>
-        <p className="mt-1 text-sm text-text-secondary">
-          {found.flag.description || "No description"}
+        <div className="flex flex-wrap items-baseline gap-3">
+          <h1 className="font-mono text-2xl font-semibold tracking-tight text-[#1447E6]">
+            {found.flag.key}
+          </h1>
+          <span className="text-[16px] font-medium text-[#091124]">{found.flag.name}</span>
+        </div>
+        <p className="mt-1 text-[14px] text-[#475569]">
+          {found.flag.description || "No description provided."}
         </p>
       </div>
 
-      <ConfigEditor
-        slug={slug}
-        flagKey={key}
-        environments={editorEnvironments}
-        initialConfigs={initialConfigs}
-      />
+      {/* macOS-style Split Inspector Layout */}
+      <div className="grid items-start gap-6 xl:grid-cols-12">
+        {/* Left Primary Pane: Environment Config & Targeting Rules */}
+        <div className="min-w-0 xl:col-span-7">
+          <ConfigEditor
+            slug={slug}
+            flagKey={key}
+            environments={editorEnvironments}
+            initialConfigs={initialConfigs}
+          />
+        </div>
 
-      <Playground
-        slug={slug}
-        flagKey={key}
-        environments={found.configs.map((config) => ({
-          id: config.id,
-          key: config.environmentKey,
-          name: config.environmentKey.charAt(0).toUpperCase() + config.environmentKey.slice(1),
-        }))}
-      />
+        {/* Right Sticky Inspector Pane: Live Evaluation Playground + Details + Danger */}
+        <aside className="space-y-5 xl:sticky xl:top-20 xl:col-span-5">
+          <Playground
+            slug={slug}
+            flagKey={key}
+            environments={found.configs.map((config) => ({
+              id: config.id,
+              key: config.environmentKey,
+              name: config.environmentKey.charAt(0).toUpperCase() + config.environmentKey.slice(1),
+            }))}
+          />
 
-      <div className="grid gap-6 lg:grid-cols-2">
-        <Card>
-          <h3 className="font-medium">Details</h3>
-          <p className="mt-0.5 text-[13px] text-text-secondary">
-            The key is immutable; it identifies the flag everywhere.
-          </p>
-          <div className="mt-4">
-            <RenameFlagForm
-              slug={slug}
-              flagKey={key}
-              name={found.flag.name}
-              description={found.flag.description}
-              canManage={context.canManage}
-            />
-          </div>
-        </Card>
+          <Card>
+            <h3 className="text-[16px] font-semibold text-[#091124]">Flag details</h3>
+            <p className="mt-1 text-[14px] text-[#475569]">
+              The flag key is immutable and identifies this flag across SDKs.
+            </p>
+            <div className="mt-4">
+              <RenameFlagForm
+                slug={slug}
+                flagKey={key}
+                name={found.flag.name}
+                description={found.flag.description}
+                canManage={context.canManage}
+              />
+            </div>
+          </Card>
 
-        <Card className="border-danger/25">
-          <h3 className="font-medium text-danger">Danger zone</h3>
-          <p className="mt-0.5 text-[13px] text-text-secondary">
-            Deleting removes the flag and all environment configurations. Audit history is
-            preserved.
-          </p>
-          <div className="mt-4">
-            <DeleteFlagForm
-              slug={slug}
-              flagKey={key}
-              canManage={context.canManage}
-              confirmFailed={query.error === "confirm"}
-            />
-          </div>
-        </Card>
+          <Card className="border-[#E11D48]/30">
+            <h3 className="text-[16px] font-semibold text-[#E11D48]">Danger zone</h3>
+            <p className="mt-1 text-[14px] text-[#475569]">
+              Deleting removes this flag and all environment configs. Audit logs remain preserved.
+            </p>
+            <div className="mt-4">
+              <DeleteFlagForm
+                slug={slug}
+                flagKey={key}
+                canManage={context.canManage}
+                confirmFailed={query.error === "confirm"}
+              />
+            </div>
+          </Card>
+        </aside>
       </div>
     </div>
   );

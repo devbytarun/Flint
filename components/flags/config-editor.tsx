@@ -21,7 +21,6 @@ export interface EditorEnvironment {
 interface DraftRule {
   attribute: string;
   operator: TargetingOperator;
-  /** Raw comma-separated text; parsed into values on save. */
   valuesText: string;
   serve: boolean;
 }
@@ -156,39 +155,44 @@ export function FlagConfigEditor({
 
   return (
     <div>
-      {/* Environment tabs carry live state so context is never ambiguous */}
-      <div className="flex flex-wrap items-center gap-1.5">
-        {environments.map((env) => (
-          <button
-            key={env.id}
-            type="button"
-            onClick={() => setEnvId(env.id)}
-            aria-pressed={env.id === envId}
-            className={
-              env.id === envId
-                ? "flex cursor-pointer items-center gap-2 rounded-md border border-border-strong bg-surface-raised px-3 py-1.5 text-[13px] font-medium"
-                : "flex cursor-pointer items-center gap-2 rounded-md border border-transparent px-3 py-1.5 text-[13px] font-medium text-text-secondary hover:bg-surface-raised/60 hover:text-text-primary"
-            }
-          >
-            <span
-              aria-hidden="true"
-              className={
-                env.enabled
-                  ? "size-1.5 rounded-full bg-success"
-                  : "size-1.5 rounded-full bg-border-strong"
-              }
-            />
-            {env.name}
-            {env.protected ? (
-              <span className="rounded-full border border-accent/30 bg-accent-muted px-1.5 text-[10px] font-medium capitalize text-accent">
-                protected
-              </span>
-            ) : null}
-          </button>
-        ))}
+      {/* macOS Segmented Environment Switcher */}
+      <div
+        role="group"
+        aria-label="Select environment"
+        className="inline-flex flex-wrap items-center gap-1 rounded-[10px] border border-[#DCE4EF] bg-[#F7F9FC] p-1"
+      >
+        {environments.map((env) => {
+          const active = env.id === envId;
+          return (
+            <button
+              key={env.id}
+              type="button"
+              onClick={() => setEnvId(env.id)}
+              aria-pressed={active}
+              className={`flex cursor-pointer items-center gap-2 rounded-[7px] px-3.5 py-1.5 text-[14px] font-medium transition-colors ${
+                active
+                  ? "bg-white font-semibold text-[#091124] shadow-[0_1px_2px_rgba(9,17,36,0.08)] ring-1 ring-[#DCE4EF]"
+                  : "text-[#475569] hover:text-[#091124]"
+              }`}
+            >
+              <span
+                aria-hidden="true"
+                className={
+                  env.enabled ? "size-2 rounded-full bg-[#059669]" : "size-2 rounded-full bg-[#94A3B8]"
+                }
+              />
+              <span>{env.name}</span>
+              {env.protected ? (
+                <span className="rounded-[5px] border border-[#1447E6]/25 bg-[#EEF4FF] px-1.5 py-0.5 text-[12px] font-medium text-[#1447E6]">
+                  Protected
+                </span>
+              ) : null}
+            </button>
+          );
+        })}
       </div>
 
-      <form action={formAction} className="mt-4 space-y-4">
+      <form action={formAction} className="mt-5 space-y-5">
         <input type="hidden" name="slug" value={slug} />
         <input type="hidden" name="flagKey" value={flagKey} />
         <input type="hidden" name="environmentId" value={envId} />
@@ -197,18 +201,18 @@ export function FlagConfigEditor({
         {state.error ? (
           <p
             role="alert"
-            className="rounded-md border border-danger/30 bg-danger/10 px-3 py-2 text-[13px] text-danger"
+            className="rounded-[8px] border border-[#E11D48]/30 bg-[#FFF1F2] px-4 py-3 text-[14px] text-[#E11D48]"
           >
             {state.error}
           </p>
         ) : null}
 
-        {/* Status */}
-        <div className="rounded-[var(--radius-card)] border border-border-subtle bg-surface p-5">
+        {/* Availability & Rollout Card */}
+        <div className="rounded-[12px] border border-[#DCE4EF] bg-white p-6">
           <div className="flex items-center justify-between gap-4">
             <div>
-              <h3 className="text-sm font-medium">Status</h3>
-              <p className="mt-1 text-[13px] text-text-secondary">
+              <h3 className="text-[16px] font-semibold text-[#091124]">Availability &amp; rollout</h3>
+              <p className="mt-1 text-[14px] text-[#475569]">
                 {draft.enabled
                   ? `Serving ${envLabel}.`
                   : `Disabled — everyone gets OFF ${envLabel}, regardless of rules.`}
@@ -228,10 +232,10 @@ export function FlagConfigEditor({
           </div>
 
           {draft.enabled ? (
-            <div className="mt-6 border-t border-border-subtle pt-5">
+            <div className="mt-6 border-t border-[#EDF2F7] pt-5">
               <div className="flex items-center justify-between">
-                <Label htmlFor={`rollout-${envId}`}>Rollout</Label>
-                <div className="flex items-center gap-1.5">
+                <Label htmlFor={`rollout-${envId}`}>Rollout percentage</Label>
+                <div className="flex items-center gap-2">
                   <Input
                     type="number"
                     min={0}
@@ -247,12 +251,13 @@ export function FlagConfigEditor({
                         },
                       }));
                     }}
-                    className="w-16 text-center font-mono tabular"
+                    className="w-20 text-center font-mono tabular"
                     aria-label="Rollout percentage"
                   />
-                  <span className="font-mono text-[13px] text-text-muted">%</span>
+                  <span className="font-mono text-[14px] text-[#475569]">%</span>
                 </div>
               </div>
+
               <div className="mt-4">
                 <input
                   id={`rollout-${envId}`}
@@ -268,9 +273,9 @@ export function FlagConfigEditor({
                     }))
                   }
                   aria-valuetext={`${draft.rolloutPercent} percent`}
-                  className="h-2 w-full cursor-pointer rounded-full bg-[#e5e7eb] accent-[#3b82f6]"
+                  className="h-2 w-full cursor-pointer rounded-full bg-[#EDF2F7] accent-[#1447E6]"
                 />
-                <div className="mt-1.5 flex justify-between font-mono text-[10px] text-text-muted tabular">
+                <div className="mt-2 flex justify-between font-mono text-[12px] text-[#64748B] tabular">
                   <span>0%</span>
                   <span>25%</span>
                   <span>50%</span>
@@ -278,21 +283,21 @@ export function FlagConfigEditor({
                   <span>100%</span>
                 </div>
               </div>
-              <p className="mt-2 text-xs text-text-muted">
-                Users without a matching rule are bucketed deterministically — raising this never
-                removes anyone already included.
+
+              <p className="mt-3 text-[13.5px] leading-relaxed text-[#475569]">
+                Users without a matching rule are bucketed deterministically by SHA-256 — raising this percentage never drops active users.
               </p>
             </div>
           ) : null}
         </div>
 
-        {/* Targeting rules */}
-        <div className="rounded-[var(--radius-card)] border border-border-subtle bg-surface p-5">
-          <div className="flex items-center justify-between gap-4">
+        {/* Targeting Rules Card */}
+        <div className="rounded-[12px] border border-[#DCE4EF] bg-white p-6">
+          <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <h3 className="text-sm font-medium">Targeting</h3>
-              <p className="mt-1 text-[13px] text-text-secondary">
-                First matching rule wins and overrides the rollout.
+              <h3 className="text-[16px] font-semibold text-[#091124]">Targeting rules</h3>
+              <p className="mt-1 text-[14px] text-[#475569]">
+                Evaluated top to bottom. First match overrides the rollout percentage.
               </p>
             </div>
             <Button
@@ -312,24 +317,24 @@ export function FlagConfigEditor({
                 }))
               }
             >
-              <Plus aria-hidden="true" className="size-3.5" />
-              Rule
+              <Plus aria-hidden="true" className="size-4" />
+              <span>Add rule</span>
             </Button>
           </div>
 
           {draft.rules.length === 0 ? (
-            <p className="mt-4 rounded-md border border-dashed border-border px-4 py-6 text-center text-[13px] text-text-muted">
-              No rules — everyone flows through the rollout percentage.
+            <p className="mt-5 rounded-[8px] border border-dashed border-[#CBD5E1] bg-[#F7F9FC] px-4 py-6 text-center text-[14px] text-[#475569]">
+              No rules configured — all traffic follows the rollout percentage.
             </p>
           ) : (
-            <ul className="mt-4 space-y-2.5">
+            <ul className="mt-5 space-y-3">
               {draft.rules.map((rule, index) => (
                 <li
                   key={index}
-                  className="flex flex-wrap items-center gap-2 rounded-md border border-border-subtle bg-surface-raised/40 p-3"
+                  className="flex flex-wrap items-center gap-2.5 rounded-[10px] border border-[#DCE4EF] bg-[#F7F9FC] p-3.5"
                 >
                   <span
-                    className="w-5 shrink-0 text-center font-mono text-xs text-text-muted tabular"
+                    className="w-6 shrink-0 text-center font-mono text-[13px] font-semibold text-[#475569] tabular"
                     title="Evaluation order"
                   >
                     {index + 1}
@@ -343,7 +348,7 @@ export function FlagConfigEditor({
                         d.rules[index].attribute = event.target.value;
                       })
                     }
-                    className="w-36 font-mono text-[13px]"
+                    className="w-36 font-mono text-[13.5px]"
                   />
                   <select
                     value={rule.operator}
@@ -353,7 +358,7 @@ export function FlagConfigEditor({
                         d.rules[index].operator = event.target.value as TargetingOperator;
                       })
                     }
-                    className="h-10 cursor-pointer rounded-md border border-border bg-surface px-2.5 text-[13px] transition-colors hover:border-border-strong focus:border-accent/60 focus:outline-none"
+                    className="h-10 cursor-pointer rounded-[8px] border border-[#DCE4EF] bg-white px-3 text-[14px] text-[#091124] transition-colors hover:border-[#CBD5E1] focus:border-[#1447E6] focus:outline-none"
                   >
                     {OPERATORS.map((op) => (
                       <option key={op} value={op}>
@@ -364,14 +369,14 @@ export function FlagConfigEditor({
                   {rule.operator !== "exists" && rule.operator !== "notExists" ? (
                     <Input
                       value={rule.valuesText}
-                      placeholder="values · pro, enterprise"
+                      placeholder="pro, enterprise"
                       aria-label={`Rule ${index + 1} values`}
                       onChange={(event) =>
                         updateDraft((d) => {
                           d.rules[index].valuesText = event.target.value;
                         })
                       }
-                      className="min-w-44 flex-1 font-mono text-[13px]"
+                      className="min-w-44 flex-1 font-mono text-[13.5px]"
                     />
                   ) : null}
                   <button
@@ -390,13 +395,13 @@ export function FlagConfigEditor({
                     aria-label={`Rule ${index + 1} serves ${rule.serve ? "on" : "off"} — click to change`}
                     className={
                       rule.serve
-                        ? "cursor-pointer rounded-full border border-success/30 bg-success/10 px-2.5 py-1 font-mono text-xs text-success"
-                        : "cursor-pointer rounded-full border border-danger/30 bg-danger/10 px-2.5 py-1 font-mono text-xs text-danger"
+                        ? "cursor-pointer rounded-[7px] border border-[#059669]/30 bg-[#ECFDF5] px-3 py-1.5 font-mono text-[13px] font-semibold text-[#059669]"
+                        : "cursor-pointer rounded-[7px] border border-[#E11D48]/30 bg-[#FFF1F2] px-3 py-1.5 font-mono text-[13px] font-semibold text-[#E11D48]"
                     }
                   >
-                    serve {rule.serve ? "ON" : "OFF"}
+                    Serve {rule.serve ? "ON" : "OFF"}
                   </button>
-                  <span className="ml-auto flex items-center">
+                  <span className="ml-auto flex items-center gap-0.5">
                     <Button
                       variant="ghost"
                       size="sm"
@@ -409,9 +414,9 @@ export function FlagConfigEditor({
                           return { ...previous, [envId]: { ...previous[envId], rules } };
                         })
                       }
-                      className="px-1.5"
+                      className="px-2"
                     >
-                      <ArrowUp aria-hidden="true" className="size-3.5" />
+                      <ArrowUp aria-hidden="true" className="size-4" />
                     </Button>
                     <Button
                       variant="ghost"
@@ -425,9 +430,9 @@ export function FlagConfigEditor({
                           return { ...previous, [envId]: { ...previous[envId], rules } };
                         })
                       }
-                      className="px-1.5"
+                      className="px-2"
                     >
-                      <ArrowDown aria-hidden="true" className="size-3.5" />
+                      <ArrowDown aria-hidden="true" className="size-4" />
                     </Button>
                     <Button
                       variant="ghost"
@@ -442,9 +447,9 @@ export function FlagConfigEditor({
                           },
                         }))
                       }
-                      className="px-1.5 text-danger hover:bg-danger/10 hover:text-danger"
+                      className="px-2 text-[#E11D48] hover:bg-[#FFF1F2] hover:text-[#E11D48]"
                     >
-                      <Trash2 aria-hidden="true" className="size-3.5" />
+                      <Trash2 aria-hidden="true" className="size-4" />
                     </Button>
                   </span>
                 </li>
@@ -453,14 +458,17 @@ export function FlagConfigEditor({
           )}
         </div>
 
-        <div className="flex items-center justify-end gap-3">
+        {/* Save Bar */}
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-[12px] border border-[#DCE4EF] bg-[#F7F9FC] px-5 py-3.5">
           {dirty ? (
-            <span className="text-xs text-warning">Unsaved changes</span>
-          ) : state.error ? null : (
-            <span className="text-xs text-success">Saved</span>
+            <span className="text-[14px] font-medium text-[#B45309]">Unsaved changes {envLabel}</span>
+          ) : state.error ? (
+            <span className="text-[14px] text-[#E11D48]">Fix errors before saving</span>
+          ) : (
+            <span className="text-[14px] font-medium text-[#059669]">All changes saved</span>
           )}
-          <Button type="submit" size="sm" disabled={!dirty || pending}>
-            {pending ? "Saving…" : `Save ${selectedEnv.name.toLowerCase()} configuration`}
+          <Button type="submit" variant="cobalt" size="md" disabled={!dirty || pending}>
+            {pending ? "Saving…" : `Save ${selectedEnv.name.toLowerCase()} config`}
           </Button>
         </div>
       </form>

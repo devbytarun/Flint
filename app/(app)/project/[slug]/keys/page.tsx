@@ -27,81 +27,73 @@ export default async function ApiKeysPage({ params }: { params: Promise<{ slug: 
   ]);
 
   return (
-    <div className="max-w-4xl">
-      <div className="border-b border-[#e5e7eb] pb-5">
-        <h1 className="text-xl font-[600] tracking-tight text-[#111111]">API keys</h1>
-        <p className="mt-1 text-[13px] text-[#6b7280]">
-          Keys are scoped to a single environment and can only evaluate flags — they never modify
-          configuration.
+    <div className="max-w-5xl">
+      <div className="border-b border-[#DCE4EF] pb-5">
+        <h1 className="text-2xl font-semibold tracking-tight text-[#091124]">API keys</h1>
+        <p className="mt-1 text-[14px] text-[#475569]">
+          Keys bind to a single environment and evaluate flags in read-only mode.
         </p>
       </div>
 
-      <div className="mt-6 rounded-[var(--radius-card)] border border-border-subtle bg-surface p-5">
+      <div className="mt-6 rounded-[12px] border border-[#DCE4EF] bg-[#F7F9FC] p-6">
         <CreateApiKeyForm
           slug={slug}
           environments={environments.map((env) => ({ id: env.id, key: env.key, name: env.name }))}
         />
       </div>
 
-      <h2 className="mt-10 text-sm font-medium text-text-secondary">
+      <h2 className="mt-10 text-[16px] font-semibold text-[#091124]">
         Existing keys{keys.length > 0 ? ` (${keys.length})` : ""}
       </h2>
 
-      <div className="mt-3">
+      <div className="mt-4">
         {keys.length === 0 ? (
           <EmptyState
-            icon={<KeyRound aria-hidden="true" className="size-7" />}
+            icon={<KeyRound aria-hidden="true" className="size-6" />}
             title="No API keys yet"
-            description="Create one so your application can start evaluating flags against this project."
+            description="Create a scoped key so your application can start evaluating flags in this project."
           />
         ) : (
-          <div className="overflow-hidden rounded-[var(--radius-card)] border border-border-subtle">
-            <table className="w-full min-w-[560px] text-left text-[13px]">
+          <div className="overflow-x-auto rounded-[12px] border border-[#DCE4EF] bg-white">
+            <table className="w-full min-w-[560px] text-left text-[14px]">
               <thead>
-                <tr className="border-b border-border-subtle bg-surface-raised/60 text-xs text-text-secondary">
-                  <th scope="col" className="px-4 py-2.5 font-medium">
+                <tr className="border-b border-[#DCE4EF] bg-[#F7F9FC] text-[13px] text-[#475569]">
+                  <th scope="col" className="px-5 py-3.5 font-semibold">
                     Name
                   </th>
-                  <th scope="col" className="hidden px-4 py-2.5 font-medium sm:table-cell">
-                    Token
+                  <th scope="col" className="hidden px-5 py-3.5 font-semibold sm:table-cell">
+                    Token prefix
                   </th>
-                  <th scope="col" className="px-4 py-2.5 font-medium">
+                  <th scope="col" className="px-5 py-3.5 font-semibold">
                     Environment
                   </th>
-                  <th scope="col" className="hidden px-4 py-2.5 font-medium md:table-cell">
+                  <th scope="col" className="hidden px-5 py-3.5 font-semibold md:table-cell">
                     Last used
                   </th>
-                  <th scope="col" className="px-4 py-2.5 text-right font-medium">
+                  <th scope="col" className="px-5 py-3.5 text-right font-semibold">
                     Status
                   </th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody className="divide-y divide-[#EDF2F7]">
                 {keys.map(({ apiKey, environment }) => (
-                  <tr
-                    key={apiKey.id}
-                    className="border-b border-border-subtle last:border-0 hover:bg-surface-raised/40"
-                  >
-                    <td className="px-4 py-3">{apiKey.name}</td>
-                    <td className="hidden px-4 py-3 font-mono text-xs text-text-muted sm:table-cell">
+                  <tr key={apiKey.id} className="transition-colors hover:bg-[#F7F9FC]/70">
+                    <td className="px-5 py-4 font-medium text-[#091124]">{apiKey.name}</td>
+                    <td className="hidden px-5 py-4 font-mono text-[13px] text-[#475569] sm:table-cell">
                       {apiKey.displayToken}…
                     </td>
-                    <td className="px-4 py-3">
-                      <span className="flex items-center gap-1.5">
+                    <td className="px-5 py-4">
+                      <span className="inline-flex items-center gap-2 text-[14px] text-[#091124]">
                         {environment.name}
                         {environment.key === "production" ? (
-                          <span
-                            aria-label="(protected environment)"
-                            data-tooltip="Protected environment"
-                            className="inline-block size-1.5 rounded-full bg-accent"
-                          />
+                          <Badge tone="accent">Protected</Badge>
                         ) : null}
                       </span>
                     </td>
-                    <td className="hidden whitespace-nowrap px-4 py-3 text-text-muted md:table-cell">
-                      {apiKey.lastUsedAt ? relativeTime(apiKey.lastUsedAt) : "never"}
+                    <td className="hidden whitespace-nowrap px-5 py-4 text-[13px] text-[#64748B] md:table-cell">
+                      {apiKey.lastUsedAt ? relativeTime(apiKey.lastUsedAt) : "Never used"}
                     </td>
-                    <td className="px-4 py-3 text-right">
+                    <td className="px-5 py-4 text-right">
                       {apiKey.revokedAt ? (
                         <Badge tone="danger">revoked</Badge>
                       ) : context.canManage ? (
@@ -109,10 +101,9 @@ export default async function ApiKeysPage({ params }: { params: Promise<{ slug: 
                           <input type="hidden" name="slug" value={slug} />
                           <input type="hidden" name="apiKeyId" value={apiKey.id} />
                           <Button
-                            variant="ghost"
+                            variant="danger"
                             size="sm"
                             type="submit"
-                            className="text-danger hover:bg-danger/10 hover:text-danger"
                           >
                             Revoke
                           </Button>
@@ -129,9 +120,8 @@ export default async function ApiKeysPage({ params }: { params: Promise<{ slug: 
         )}
       </div>
 
-      <p className="mt-4 rounded-[var(--radius-card)] border border-dashed border-border px-4 py-3 text-xs leading-relaxed text-text-muted">
-        Tokens are stored as SHA-256 hashes — nobody (including us) can recover one after creation.
-        If a key leaks, revoke it and create a new one.
+      <p className="mt-5 rounded-[10px] border border-dashed border-[#CBD5E1] bg-[#F7F9FC] px-4 py-3 text-[13.5px] leading-relaxed text-[#475569]">
+        API tokens are shown once at creation and stored strictly as irreversible hashes. Revoke and regenerate a key if it is exposed.
       </p>
     </div>
   );

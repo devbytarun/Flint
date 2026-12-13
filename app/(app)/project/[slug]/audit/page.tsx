@@ -11,7 +11,6 @@ import { relativeTime } from "@/lib/relative-time";
 
 export const metadata = { title: "Audit log" };
 
-/** "flag_config.updated" → { verb: "updated", subject: "flag config" } */
 function describeAction(action: string): { verb: string; subject: string } {
   const [resource, event = ""] = action.split(".");
   const subjects: Record<string, string> = {
@@ -37,7 +36,6 @@ export default async function AuditLogPage({
   const context = await getProjectContext(slug, user.id);
   if (!context) notFound();
 
-  // Filters arrive as GET params — plain links/forms keep this server-only.
   const environmentKey = query.env?.trim() || undefined;
   const actionFilter = query.action?.trim() || undefined;
 
@@ -53,25 +51,25 @@ export default async function AuditLogPage({
   const activeFilters = Boolean(environmentKey) || Boolean(actionFilter);
 
   return (
-    <div>
-      <div className="border-b border-[#e5e7eb] pb-5">
-        <h1 className="text-xl font-[600] tracking-tight text-[#111111]">Audit log</h1>
-        <p className="mt-1 text-[13px] text-[#6b7280]">
-          Append-only record of configuration changes — entries can&apos;t be edited or removed.
+    <div className="max-w-5xl">
+      <div className="border-b border-[#DCE4EF] pb-5">
+        <h1 className="text-2xl font-semibold tracking-tight text-[#091124]">Audit log</h1>
+        <p className="mt-1 text-[14px] text-[#475569]">
+          Append-only record of every configuration change, rule update, and API key event.
         </p>
       </div>
 
-      {/* Filter bar (plain GET form — works without JavaScript) */}
+      {/* Filter bar */}
       <form
         method="get"
-        className="mt-6 flex flex-wrap items-center gap-2"
+        className="mt-6 flex flex-wrap items-center gap-2.5"
         aria-label="Filter audit events"
       >
         <select
           name="env"
           defaultValue={environmentKey ?? ""}
           aria-label="Filter by environment"
-          className="h-9 cursor-pointer rounded-md border border-border bg-surface px-2 text-[13px] transition-colors hover:border-border-strong"
+          className="h-10 cursor-pointer rounded-[8px] border border-[#DCE4EF] bg-white px-3 text-[14px] text-[#091124] transition-colors hover:border-[#CBD5E1]"
         >
           <option value="">All environments</option>
           {environments.map((env) => (
@@ -85,7 +83,7 @@ export default async function AuditLogPage({
           name="action"
           defaultValue={actionFilter ?? ""}
           aria-label="Filter by action"
-          className="h-9 cursor-pointer rounded-md border border-border bg-surface px-2 text-[13px] transition-colors hover:border-border-strong"
+          className="h-10 cursor-pointer rounded-[8px] border border-[#DCE4EF] bg-white px-3 text-[14px] text-[#091124] transition-colors hover:border-[#CBD5E1]"
         >
           <option value="">All actions</option>
           {actions.map((action) => (
@@ -95,12 +93,12 @@ export default async function AuditLogPage({
           ))}
         </select>
 
-        <Button type="submit" variant="secondary" size="sm">
-          Apply
+        <Button type="submit" variant="secondary" size="md">
+          Apply filters
         </Button>
         {activeFilters ? (
           <a href={`/project/${slug}/audit`}>
-            <Button variant="ghost" size="sm">
+            <Button variant="ghost" size="md">
               Clear
             </Button>
           </a>
@@ -110,7 +108,7 @@ export default async function AuditLogPage({
       <div className="mt-6">
         {logs.length === 0 ? (
           <EmptyState
-            icon={<ScrollText aria-hidden="true" className="size-7" />}
+            icon={<ScrollText aria-hidden="true" className="size-6" />}
             title={activeFilters ? "No matching events" : "No events recorded yet"}
             description={
               activeFilters
@@ -119,7 +117,7 @@ export default async function AuditLogPage({
             }
           />
         ) : (
-          <ol className="space-y-0 overflow-hidden rounded-[var(--radius-card)] border border-border-subtle">
+          <ol className="overflow-hidden rounded-[12px] border border-[#DCE4EF] bg-white">
             {logs.map((log, index) => {
               const isLast = index === logs.length - 1;
               const { verb, subject } = describeAction(log.action);
@@ -128,39 +126,40 @@ export default async function AuditLogPage({
               return (
                 <li
                   key={log.id}
-                  className={`flex gap-4 px-4 py-3.5 transition-colors hover:bg-surface-raised/40 ${isLast ? "" : "border-b border-border-subtle"}`}
+                  className={`flex gap-4 px-5 py-4 transition-colors hover:bg-[#F7F9FC]/70 ${
+                    isLast ? "" : "border-b border-[#EDF2F7]"
+                  }`}
                 >
-                  {/* Timeline rail */}
-                  <span aria-hidden="true" className="flex flex-col items-center pt-1">
-                    <span className="size-2 shrink-0 rounded-full bg-border-strong" />
-                    {!isLast ? <span className="w-px flex-1 bg-border-subtle" /> : null}
+                  <span aria-hidden="true" className="flex flex-col items-center pt-1.5">
+                    <span className="size-2 shrink-0 rounded-full bg-[#1447E6]" />
+                    {!isLast ? <span className="mt-1 w-px flex-1 bg-[#DCE4EF]" /> : null}
                   </span>
 
                   <div className="min-w-0 flex-1">
-                    <p className="text-[13px] leading-relaxed">
-                      <span className="font-medium text-text-primary">
+                    <p className="text-[14px] leading-relaxed text-[#334155]">
+                      <span className="font-semibold text-[#091124]">
                         {log.actorEmail ?? "system"}
                       </span>{" "}
-                      <span className="text-text-secondary">{verb}</span>{" "}
+                      <span>{verb}</span>{" "}
                       <Badge tone={actionTone(log.action)}>{subject}</Badge>{" "}
                       {log.resourceLabel ? (
-                        <span className="font-mono text-xs text-text-primary">
+                        <span className="font-mono text-[13px] font-semibold text-[#091124]">
                           {log.resourceLabel}
                         </span>
                       ) : null}
                       {log.environmentKey ? (
-                        <span className="ml-1.5 font-mono text-xs text-text-muted">
+                        <span className="ml-1.5 font-mono text-[13px] text-[#64748B]">
                           @{log.environmentKey}
                         </span>
                       ) : null}
                     </p>
 
                     {diff && (diff.before !== undefined || diff.after !== undefined) ? (
-                      <details className="group mt-1.5">
-                        <summary className="cursor-pointer select-none text-xs text-text-muted hover:text-text-secondary">
-                          View change
+                      <details className="group mt-2">
+                        <summary className="cursor-pointer select-none text-[13px] font-medium text-[#1447E6] hover:text-[#0E36B5]">
+                          View change diff
                         </summary>
-                        <pre className="mt-1.5 overflow-x-auto rounded-md border border-border-subtle bg-canvas p-2.5 font-mono text-[11px] leading-relaxed text-text-secondary">
+                        <pre className="mt-2 overflow-x-auto rounded-[8px] border border-[#DCE4EF] bg-[#F7F9FC] p-3.5 font-mono text-[13px] leading-relaxed text-[#091124]">
                           {JSON.stringify(diff, null, 2)}
                         </pre>
                       </details>
@@ -170,7 +169,7 @@ export default async function AuditLogPage({
                   <time
                     dateTime={log.createdAt.toISOString()}
                     title={log.createdAt.toLocaleString("en-US")}
-                    className="shrink-0 whitespace-nowrap pt-0.5 text-xs text-text-muted"
+                    className="shrink-0 whitespace-nowrap pt-0.5 text-[13px] text-[#64748B]"
                   >
                     {relativeTime(log.createdAt)}
                   </time>

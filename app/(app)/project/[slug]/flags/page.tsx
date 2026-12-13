@@ -36,19 +36,18 @@ export default async function FlagsPage({ params }: { params: Promise<{ slug: st
   }));
 
   return (
-    <div>
-      {/* Header Row with natural alignment */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#e5e7eb] pb-5">
+    <div className="max-w-6xl">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#DCE4EF] pb-5">
         <div>
-          <h1 className="text-xl font-[600] tracking-tight text-[#111111]">Feature flags</h1>
-          <p className="mt-1 text-[13px] text-[#6b7280]">
-            State per environment. Open a flag for rollout and targeting.
+          <h1 className="text-2xl font-semibold tracking-tight text-[#091124]">Feature flags</h1>
+          <p className="mt-1 text-[14px] text-[#475569]">
+            Toggle switches per environment or open any flag to configure rollout percentages and targeting rules.
           </p>
         </div>
         {context.canManage ? (
           <Link href={`/project/${slug}/flags/new`}>
-            <Button size="sm" className="h-9 px-3.5">
-              <Plus className="size-3.5" />
+            <Button variant="cobalt" size="md">
+              <Plus className="size-4" aria-hidden="true" />
               <span>New flag</span>
             </Button>
           </Link>
@@ -58,13 +57,13 @@ export default async function FlagsPage({ params }: { params: Promise<{ slug: st
       <div className="mt-6">
         {rows.length === 0 ? (
           <EmptyState
-            icon={<Flag aria-hidden="true" className="size-5 text-[#111111]" />}
+            icon={<Flag aria-hidden="true" className="size-5 text-[#091124]" />}
             title="No flags yet"
             description="Flags start disabled in every environment. Flip them per environment when you're ready to ship."
             action={
               context.canManage ? (
                 <Link href={`/project/${slug}/flags/new`}>
-                  <Button size="sm">Create your first flag</Button>
+                  <Button variant="cobalt" size="sm">Create your first flag</Button>
                 </Link>
               ) : null
             }

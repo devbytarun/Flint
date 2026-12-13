@@ -36,8 +36,8 @@ export function CreateFlagForm({ slug }: { slug: string }) {
           pattern="[a-z0-9_]+"
           invalid={Boolean(state.fieldErrors?.key)}
         />
-        <p className="text-xs text-text-muted">
-          Lowercase letters, digits, underscores. Immutable after creation.
+        <p className="text-[13px] text-[#64748B]">
+          Lowercase letters, digits, and underscores. Immutable after creation.
         </p>
         <FieldError messages={state.fieldErrors?.key} />
       </div>

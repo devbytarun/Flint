@@ -2,6 +2,7 @@ import { CheckCircle2 } from "lucide-react";
 
 import { PublicFooter } from "@/components/public/public-footer";
 import { PublicHeader } from "@/components/public/public-header";
+import { getCurrentUser } from "@/server/auth/current-user";
 
 interface Milestone {
   version: string;
@@ -34,9 +35,9 @@ const MILESTONES: Milestone[] = [
       "Engineered the SHA-256 hash ring rollout engine and multi-operator rule evaluation engine.",
     changes: [
       "Deterministic SHA-256 bucketing over 10,000 basis points (0.01% resolution).",
-      "Sticky rollout assignments: increasing percentages mathematically guarantees existing users remain enabled.",
-      "Targeting rules engine with support for EQUALS, IN, ENDS_WITH, and STARTS_WITH operators.",
-      "Flag renaming guarantees zero cohort reshuffling by salting with internal UUIDs instead of display keys.",
+      "Sticky rollout assignments: increasing percentages guarantees active cohorts stay enabled.",
+      "Targeting rules engine with EQUALS, IN, NOT_IN, EXISTS, ENDS_WITH, and STARTS_WITH operators.",
+      "Flag renaming preserves user cohorts by salting with internal UUIDs instead of display keys.",
     ],
   },
   {
@@ -47,68 +48,63 @@ const MILESTONES: Milestone[] = [
       "Initial architectural release with PostgreSQL schema, Drizzle ORM, and memory-hard Argon2id authentication.",
     changes: [
       "OWASP-compliant Argon2id password hashing with unique salt and parameter persistence.",
-      "Opaque 32-byte session tokens stored exclusively as SHA-256 hashes to mitigate database dump exposure.",
-      "Database schema modeling users, sessions, workspaces, projects, environments, flags, and rules.",
+      "Opaque 32-byte session tokens stored exclusively as SHA-256 hashes.",
+      "Database schema modeling users, sessions, projects, environments, flags, and rules.",
       "Strict Server Action authentication and role-based authorization gates.",
     ],
   },
 ];
 
-import { getCurrentUser } from "@/server/auth/current-user";
-
 export default async function ChangelogPage() {
   const user = await getCurrentUser();
 
   return (
-    <div className="min-h-svh bg-white text-[#111111] antialiased">
+    <div className="min-h-svh bg-white text-[#091124] antialiased">
       <PublicHeader user={user} activeSection="changelog" />
 
-      <main className="py-16 sm:py-24">
-        <div className="mx-auto max-w-[900px] px-4 sm:px-6">
-          {/* Header */}
-          <div className="text-left">
-            <span className="caption uppercase tracking-wider text-[#6b7280]">Release History</span>
-            <h1 className="mt-2 text-4xl font-[600] tracking-[-1.5px] text-[#111111] sm:text-5xl">
-              Product Changelog
-            </h1>
-            <p className="mt-4 text-[16px] leading-[1.6] text-[#374151]">
-              A chronological log of all engineering milestones, architectural improvements, and feature releases in Flint.
+      <main id="main-content" className="py-16 sm:py-24">
+        <div className="mx-auto max-w-[900px] px-5 sm:px-8">
+          <div className="border-b border-[#DCE4EF] pb-8">
+            <h1 className="display-lg text-[#091124]">Changelog</h1>
+            <p className="mt-3 text-[16px] leading-[1.6] text-[#334155]">
+              Engineering milestones, evaluation engine upgrades, and security releases in Flint.
             </p>
           </div>
 
-          {/* Timeline */}
-          <div className="mt-14 space-y-12 border-l border-[#e5e7eb] pl-6 sm:pl-8">
+          <div className="mt-12 space-y-10 border-l border-[#DCE4EF] pl-6 sm:pl-8">
             {MILESTONES.map((item) => (
               <div key={item.version} className="relative">
-                {/* Timeline Dot */}
-                <div className="absolute -left-[31px] sm:-left-[39px] top-1.5 flex size-4 items-center justify-center rounded-full border-2 border-white bg-[#111111]" />
+                <div
+                  aria-hidden="true"
+                  className="absolute -left-[31px] sm:-left-[39px] top-1.5 size-3.5 rounded-full border-2 border-white bg-[#1447E6]"
+                />
 
-                <div>
-                  <div className="flex flex-wrap items-center gap-3">
-                    <span className="font-mono text-xs font-bold rounded bg-[#111111] px-2.5 py-0.5 text-white">
-                      {item.version}
-                    </span>
-                    <span className="font-mono text-[12px] text-[#6b7280]">{item.date}</span>
-                  </div>
+                <div className="flex flex-wrap items-center gap-3">
+                  <span className="rounded-[5px] bg-[#091124] px-2.5 py-0.5 font-mono text-xs font-semibold text-white">
+                    {item.version}
+                  </span>
+                  <span className="font-mono text-[12px] text-[#64748b]">{item.date}</span>
+                </div>
 
-                  <h3 className="mt-3 text-xl font-[600] text-[#111111]">{item.title}</h3>
-                  <p className="mt-1.5 text-[14px] leading-[1.5] text-[#374151]">
-                    {item.description}
-                  </p>
+                <h2 className="mt-3 text-xl font-semibold tracking-tight text-[#091124]">
+                  {item.title}
+                </h2>
+                <p className="mt-1.5 text-[14px] leading-[1.6] text-[#475569]">
+                  {item.description}
+                </p>
 
-                  <div className="mt-4 rounded-[12px] border border-[#e5e7eb] bg-[#f8f9fa] p-5">
-                    <h4 className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#6b7280]">
-                      Key Enhancements
-                    </h4>
-                    <ul className="mt-3 space-y-2 text-[13px] text-[#374151]">
-                      {item.changes.map((change, idx) => (
-                        <li key={idx} className="flex items-start gap-2.5">
-                          <CheckCircle2 className="size-4 shrink-0 text-[#10b981] mt-0.5" />
-                          <span>{change}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                <div className="mt-4 rounded-[10px] border border-[#DCE4EF] bg-[#F7F9FC] p-5">
+                  <ul className="space-y-2 text-[13.5px] text-[#334155]">
+                    {item.changes.map((change, idx) => (
+                      <li key={idx} className="flex items-start gap-2.5">
+                        <CheckCircle2
+                          className="mt-0.5 size-4 shrink-0 text-[#059669]"
+                          aria-hidden="true"
+                        />
+                        <span>{change}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </div>
             ))}

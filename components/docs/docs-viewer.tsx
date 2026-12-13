@@ -77,7 +77,7 @@ export function DocsViewer({ user }: DocsViewerProps) {
   ];
 
   return (
-    <div className="min-h-svh bg-white text-[#111111] antialiased">
+    <div className="min-h-svh bg-white text-[#091124] antialiased">
       {/* Auth-aware Header */}
       <PublicHeader user={user} activeSection="docs" />
 
@@ -133,10 +133,10 @@ export function DocsViewer({ user }: DocsViewerProps) {
                                 setMobileNavOpen(false);
                                 window.scrollTo({ top: 0, behavior: "smooth" });
                               }}
-                              className={`flex w-full items-center justify-between rounded-[6px] px-3 py-1.5 text-left text-[13px] transition-colors ${
+                              className={`flex w-full items-center justify-between rounded-[7px] px-3 py-1.5 text-left text-[13px] transition-colors ${
                                 activeSection === item.id
-                                  ? "bg-[#111111] font-semibold text-white shadow-xs"
-                                  : "text-[#374151] hover:bg-[#f8f9fa] hover:text-[#111111]"
+                                  ? "bg-[#1447E6] font-semibold text-white shadow-xs"
+                                  : "text-[#334155] hover:bg-[#F7F9FC] hover:text-[#091124]"
                               }`}
                             >
                               <span>{item.label}</span>
@@ -169,7 +169,7 @@ export function DocsViewer({ user }: DocsViewerProps) {
           </aside>
 
           {/* Main Content */}
-          <main className="flex-1 min-w-0 py-8 px-4 sm:px-8 lg:px-12 max-w-4xl">
+          <main id="main-content" className="flex-1 min-w-0 py-8 px-4 sm:px-8 lg:px-12 max-w-4xl">
             {/* Breadcrumb */}
             <div className="mb-6 flex items-center gap-2 font-mono text-[12px] text-[#6b7280]">
               <Link href="/" className="hover:text-[#111111]">

@@ -1,105 +1,100 @@
 import Link from "next/link";
-import { ArrowRight, Code2, Compass, Shield, Zap } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 import { PublicFooter } from "@/components/public/public-footer";
 import { PublicHeader } from "@/components/public/public-header";
 import { Button } from "@/components/ui/button";
-
 import { getCurrentUser } from "@/server/auth/current-user";
+
+const PRINCIPLES = [
+  {
+    code: "01",
+    title: "Determinism first",
+    body: "SHA-256 hash rings keep subjects sticky in their cohorts across ramps and flag key renames.",
+  },
+  {
+    code: "02",
+    title: "Zero-dependency SDK footprint",
+    body: "The bundled TypeScript client wraps standard fetch with zero external runtime packages.",
+  },
+  {
+    code: "03",
+    title: "Strict boundary validation",
+    body: "Every Server Action and API route validates input with Zod and executes parameterized SQL.",
+  },
+  {
+    code: "04",
+    title: "Built for direct operation",
+    body: "High-contrast typography, environment badges, and sub-millisecond evaluation without bloat.",
+  },
+];
 
 export default async function AboutPage() {
   const user = await getCurrentUser();
 
   return (
-    <div className="min-h-svh bg-white text-[#111111] antialiased">
+    <div className="min-h-svh bg-white text-[#091124] antialiased">
       <PublicHeader user={user} activeSection="about" />
 
-      <main className="py-16 sm:py-24">
-        <div className="mx-auto max-w-[900px] px-4 sm:px-6">
-          {/* Header */}
-          <div>
-            <span className="caption uppercase tracking-wider text-[#6b7280]">Our Mission</span>
-            <h1 className="mt-2 text-4xl font-[600] tracking-[-1.5px] text-[#111111] sm:text-5xl">
-              Why we built Flint.
+      <main id="main-content" className="py-16 sm:py-24">
+        <div className="mx-auto max-w-[960px] px-5 sm:px-8">
+          <div className="border-b border-[#DCE4EF] pb-10">
+            <h1 className="display-lg text-[#091124]">
+              Decouple deployment from feature release.
             </h1>
-            <p className="mt-6 text-[18px] leading-[1.6] text-[#374151]">
-              Deploying code and releasing features should never be the same event.
+            <p className="mt-4 max-w-2xl text-[18px] leading-[1.6] text-[#334155]">
+              Deploying code and exposing features to production traffic are separate operational risks. Flint separates them cleanly.
             </p>
           </div>
 
-          <div className="mt-10 space-y-8 text-[15px] leading-[1.7] text-[#374151]">
+          <div className="mt-10 space-y-6 text-[15px] leading-[1.7] text-[#334155]">
             <p>
-              In traditional software development, shipping a new feature means merging a pull request and exposing 100% of production traffic to brand new code simultaneously. When a bug or unexpected database regression appears, fixing it requires opening an incident, writing a hotfix, waiting for a 15-minute CI/CD build, and redeploying the entire service.
+              In conventional release flows, merging a pull request exposes 100% of production users to new code simultaneously. Fixing a database regression or edge-case bug means reverting, running CI/CD, and redeploying the entire application.
             </p>
-
             <p>
-              <strong>Flint decouples deployment from release.</strong> By evaluating boolean flags and canary percentages in sub-millisecond in-memory operations, engineering teams can ship code dark to production days in advance, test with internal employees, and ramp traffic gradually from 1% to 100% with immediate killswitch controls.
+              Flint evaluates boolean flags, targeting rules, and deterministic rollout percentages in sub-millisecond in-memory operations. Teams ship code dark, verify with internal staff or beta plans, and ramp traffic safely with instant killswitches.
             </p>
           </div>
 
-          {/* Core Engineering Principles */}
-          <div className="mt-14 border-t border-[#e5e7eb] pt-12">
-            <h2 className="text-2xl font-[600] tracking-tight text-[#111111]">
-              Engineering Principles
+          <div className="mt-16">
+            <h2 className="text-2xl font-semibold tracking-tight text-[#091124]">
+              Engineering principles
             </h2>
 
-            <div className="mt-8 grid gap-6 sm:grid-cols-2">
-              <div className="rounded-[12px] border border-[#e5e7eb] bg-[#f8f9fa] p-6">
-                <div className="flex size-9 items-center justify-center rounded-[8px] border border-[#e5e7eb] bg-white">
-                  <Compass className="size-4 text-[#111111]" />
+            <div className="mt-6 grid gap-4 sm:grid-cols-2">
+              {PRINCIPLES.map((item) => (
+                <div
+                  key={item.code}
+                  className="rounded-[12px] border border-[#DCE4EF] bg-[#F7F9FC] p-6"
+                >
+                  <span className="font-mono text-[12px] font-semibold text-[#1447E6]">
+                    {item.code}
+                  </span>
+                  <h3 className="mt-2 text-[16px] font-semibold text-[#091124]">{item.title}</h3>
+                  <p className="mt-1.5 text-[14px] leading-[1.55] text-[#475569]">{item.body}</p>
                 </div>
-                <h3 className="mt-4 text-base font-[600] text-[#111111]">1. Determinism First</h3>
-                <p className="mt-1.5 text-[13px] text-[#6b7280]">
-                  No random dice rolling. We compute SHA-256 hash rings so that users stay sticky in their cohorts and never bounce out of an active feature.
-                </p>
-              </div>
-
-              <div className="rounded-[12px] border border-[#e5e7eb] bg-[#f8f9fa] p-6">
-                <div className="flex size-9 items-center justify-center rounded-[8px] border border-[#e5e7eb] bg-white">
-                  <Zap className="size-4 text-[#111111]" />
-                </div>
-                <h3 className="mt-4 text-base font-[600] text-[#111111]">2. Zero-Dependency Footprint</h3>
-                <p className="mt-1.5 text-[13px] text-[#6b7280]">
-                  SDKs should be lightweight, fast, and simple. Our TypeScript client is a pure fetch wrapper with zero runtime dependencies.
-                </p>
-              </div>
-
-              <div className="rounded-[12px] border border-[#e5e7eb] bg-[#f8f9fa] p-6">
-                <div className="flex size-9 items-center justify-center rounded-[8px] border border-[#e5e7eb] bg-white">
-                  <Shield className="size-4 text-[#111111]" />
-                </div>
-                <h3 className="mt-4 text-base font-[600] text-[#111111]">3. Correctness &gt; Security &gt; Maintainability</h3>
-                <p className="mt-1.5 text-[13px] text-[#6b7280]">
-                  We prioritize mathematical correctness and security over quick hacks. Every boundary enforces strict Zod schemas and parameterized SQL.
-                </p>
-              </div>
-
-              <div className="rounded-[12px] border border-[#e5e7eb] bg-[#f8f9fa] p-6">
-                <div className="flex size-9 items-center justify-center rounded-[8px] border border-[#e5e7eb] bg-white">
-                  <Code2 className="size-4 text-[#111111]" />
-                </div>
-                <h3 className="mt-4 text-base font-[600] text-[#111111]">4. Calm Developer Tools</h3>
-                <p className="mt-1.5 text-[13px] text-[#6b7280]">
-                  We reject bloated enterprise dashboards and noisy animations in favor of typography-led, precise, and responsive developer tooling.
-                </p>
-              </div>
+              ))}
             </div>
           </div>
 
-          {/* CTA */}
-          <div className="mt-16 rounded-[14px] border border-[#e5e7eb] bg-[#f8f9fa] p-8 text-center sm:p-12">
-            <h3 className="text-2xl font-[600] text-[#111111]">Start shipping with confidence</h3>
-            <p className="mt-2 text-sm text-[#6b7280]">
-              Create an account in 30 seconds and flip your first feature flag.
-            </p>
-            <div className="mt-6">
-              <Link href="/register">
-                <Button size="md">
-                  Get started
-                  <ArrowRight className="ml-1.5 size-4" />
-                </Button>
-              </Link>
+          <div
+            className="mt-16 flex flex-col items-start justify-between gap-6 rounded-[14px] p-8 text-white sm:flex-row sm:items-center sm:p-10"
+            style={{
+              background: "linear-gradient(135deg, #060D24 0%, #1447E6 100%)",
+            }}
+          >
+            <div>
+              <h3 className="text-2xl font-semibold tracking-tight">Start shipping with control</h3>
+              <p className="mt-1.5 text-sm text-[#DAE6FF]">
+                Provision isolated environments and flip your first flag in under a minute.
+              </p>
             </div>
+            <Link href="/register" className="shrink-0">
+              <Button className="bg-white text-[#081235] hover:bg-[#EAF1FF]">
+                <span>Get started</span>
+                <ArrowRight className="size-4 text-[#1447E6]" aria-hidden="true" />
+              </Button>
+            </Link>
           </div>
         </div>
       </main>

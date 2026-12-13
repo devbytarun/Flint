@@ -1,19 +1,12 @@
 import { cn } from "@/lib/utils";
 
-/**
- * Rollout visualization (DESIGN.md §11 / prompt §11): a restrained track
- * showing the configured share, with quarter ticks for orientation.
- * Server-safe; the landing page wraps it in Motion for entrance timing.
- */
 export function RolloutBar({
   percent,
   disabled = false,
   showTicks = true,
   className,
 }: {
-  /** 0–100 */
   percent: number;
-  /** Renders the track empty (flag off) while keeping layout stable. */
   disabled?: boolean;
   showTicks?: boolean;
   className?: string;
@@ -25,18 +18,18 @@ export function RolloutBar({
       <div
         role="img"
         aria-label={disabled ? "Flag disabled" : `Rolling out to ${clamped}% of users`}
-        className="h-1.5 w-full overflow-hidden rounded-full bg-surface-raised"
+        className="h-2 w-full overflow-hidden rounded-full bg-[#EDF2F7]"
       >
         <div
           className={cn(
             "h-full rounded-full transition-[width] duration-300 ease-out",
-            disabled ? "bg-border-strong" : "bg-accent",
+            disabled ? "bg-[#CBD5E1]" : "bg-[#1447E6]",
           )}
           style={{ width: `${disabled ? 0 : clamped}%` }}
         />
       </div>
       {showTicks ? (
-        <div className="mt-1.5 flex justify-between font-mono text-[10px] text-text-muted tabular">
+        <div className="mt-2 flex justify-between font-mono text-[12px] text-[#64748B] tabular">
           <span>0%</span>
           <span>25%</span>
           <span>50%</span>

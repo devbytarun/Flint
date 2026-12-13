@@ -9,11 +9,11 @@ export const DropdownMenu = DropdownMenuPrimitive.Root;
 export const DropdownMenuTrigger = DropdownMenuPrimitive.Trigger;
 
 const contentClasses =
-  "flint-menu z-50 min-w-44 overflow-hidden rounded-[var(--radius-overlay)] border border-border-subtle bg-overlay p-1 shadow-pop " +
+  "flint-menu z-50 min-w-48 overflow-hidden rounded-[10px] border border-[#DCE4EF] bg-white p-1.5 shadow-[0_12px_32px_rgba(9,17,36,0.12)] " +
   "data-[state=open]:animate-[flint-fade-in_120ms_ease-out]";
 
 const itemBase =
-  "flex cursor-pointer select-none items-center gap-2 rounded-md px-2.5 py-2 text-[13px] text-text-secondary outline-none transition-colors hover:bg-surface-raised hover:text-text-primary data-[disabled]:pointer-events-none data-[disabled]:opacity-50";
+  "flex cursor-pointer select-none items-center gap-2 rounded-[7px] px-2.5 py-2 text-[14px] text-[#334155] outline-none transition-colors hover:bg-[#F7F9FC] hover:text-[#091124] data-[disabled]:pointer-events-none data-[disabled]:opacity-50";
 
 export function MenuContent({
   children,
@@ -49,7 +49,7 @@ export function MenuItem({
   return (
     <DropdownMenuPrimitive.Item
       onSelect={onSelect}
-      className={cn(itemBase, danger && "text-danger hover:bg-danger/10 hover:text-danger")}
+      className={cn(itemBase, danger && "text-[#E11D48] hover:bg-[#FFF1F2] hover:text-[#E11D48]")}
     >
       {children}
     </DropdownMenuPrimitive.Item>

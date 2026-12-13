@@ -6,13 +6,6 @@ import type { CSSProperties, ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
 
-/**
- * Accessible dialog on Radix primitives, styled per DESIGN.md §11.
- * Enter/exit animations run through CSS keyed on Radix `data-state`
- * (globals.css `.flint-overlay` / `.flint-dialog`); Radix waits for
- * animationend before unmounting, so exits are not clipped.
- */
-
 export const Dialog = DialogPrimitive.Root;
 export const DialogTrigger = DialogPrimitive.Trigger;
 export const DialogClose = DialogPrimitive.Close;
@@ -22,7 +15,7 @@ export function DialogContent({
   description,
   children,
   footer,
-  width = 400,
+  width = 420,
   hideClose = false,
 }: {
   title: string;
@@ -30,25 +23,24 @@ export function DialogContent({
   children?: ReactNode;
   footer?: ReactNode;
   width?: number;
-  /** For flows where dismissing accidentally would lose data (e.g. token reveal). */
   hideClose?: boolean;
 }) {
   return (
     <DialogPrimitive.Portal>
-      <DialogPrimitive.Overlay className="flint-overlay fixed inset-0 z-40 bg-canvas/70 backdrop-blur-[2px]" />
+      <DialogPrimitive.Overlay className="flint-overlay fixed inset-0 z-40 bg-[#091124]/40 backdrop-blur-[3px]" />
       <DialogPrimitive.Content
         style={{ "--dialog-w": `${width}px` } as CSSProperties}
         className={cn(
-          "flint-dialog fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-full max-w-[min(92vw,var(--dialog-w))] rounded-[var(--radius-overlay)] border border-border-subtle bg-surface p-6 shadow-modal outline-none",
+          "flint-dialog fixed left-1/2 top-1/2 z-50 w-full max-w-[min(92vw,var(--dialog-w))] -translate-x-1/2 -translate-y-1/2 rounded-[14px] border border-[#DCE4EF] bg-white p-6 shadow-[0_24px_64px_rgba(9,17,36,0.22)] outline-none",
         )}
       >
         <div className="flex items-start justify-between gap-4">
           <div>
-            <DialogPrimitive.Title className="text-[15px] font-semibold tracking-tight text-text-primary">
+            <DialogPrimitive.Title className="text-[17px] font-semibold tracking-tight text-[#091124]">
               {title}
             </DialogPrimitive.Title>
             {description ? (
-              <DialogPrimitive.Description className="mt-1 text-[13px] leading-relaxed text-text-secondary">
+              <DialogPrimitive.Description className="mt-1.5 text-[14px] leading-relaxed text-[#475569]">
                 {description}
               </DialogPrimitive.Description>
             ) : null}
@@ -56,7 +48,7 @@ export function DialogContent({
           {hideClose ? null : (
             <DialogPrimitive.Close
               aria-label="Close"
-              className="-mr-1 -mt-1 cursor-pointer rounded-md p-1 text-text-muted transition-colors hover:bg-surface-raised hover:text-text-primary"
+              className="-mr-1 -mt-1 cursor-pointer rounded-[6px] p-1.5 text-[#64748B] transition-colors hover:bg-[#F7F9FC] hover:text-[#091124]"
             >
               <X aria-hidden="true" className="size-4" />
             </DialogPrimitive.Close>
@@ -64,7 +56,7 @@ export function DialogContent({
         </div>
 
         {children ? <div className="mt-4">{children}</div> : null}
-        {footer ? <div className="mt-6 flex justify-end gap-2">{footer}</div> : null}
+        {footer ? <div className="mt-6 flex justify-end gap-2.5">{footer}</div> : null}
       </DialogPrimitive.Content>
     </DialogPrimitive.Portal>
   );

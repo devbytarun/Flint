@@ -6,7 +6,7 @@ export function Card({ children, className }: { children: ReactNode; className?:
   return (
     <div
       className={cn(
-        "rounded-[var(--radius-card)] border border-border-subtle bg-surface p-6",
+        "rounded-[12px] border border-[#DCE4EF] bg-white p-6 shadow-[0_1px_3px_rgba(9,17,36,0.03)]",
         className,
       )}
     >

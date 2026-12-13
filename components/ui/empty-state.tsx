@@ -2,10 +2,6 @@ import type { ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
 
-/**
- * Compact, intentional empty state pattern:
- * subtle border, centered icon badge, title, concise explanation, and primary action.
- */
 export function EmptyState({
   icon,
   title,
@@ -22,17 +18,17 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        "flex flex-col items-center rounded-[12px] border border-[#e5e7eb] bg-[#f8f9fa] px-6 py-10 text-center sm:py-12 shadow-[0_1px_2px_rgba(0,0,0,0.02)]",
+        "flex flex-col items-center rounded-[12px] border border-[#DCE4EF] bg-[#F7F9FC] px-6 py-12 text-center",
         className,
       )}
     >
       {icon ? (
-        <div className="flex size-11 items-center justify-center rounded-[8px] border border-[#e5e7eb] bg-white text-[#111111] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+        <div className="flex size-12 items-center justify-center rounded-[10px] border border-[#DCE4EF] bg-white text-[#091124] shadow-[0_1px_2px_rgba(9,17,36,0.04)]">
           {icon}
         </div>
       ) : null}
-      <h3 className="mt-4 text-[15px] font-[600] text-[#111111]">{title}</h3>
-      <p className="mt-1.5 max-w-sm text-[13px] leading-relaxed text-[#6b7280]">{description}</p>
+      <h3 className="mt-4 text-[16px] font-semibold text-[#091124]">{title}</h3>
+      <p className="mt-1.5 max-w-md text-[14px] leading-relaxed text-[#475569]">{description}</p>
       {action ? <div className="mt-5">{action}</div> : null}
     </div>
   );

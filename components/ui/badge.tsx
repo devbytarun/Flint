@@ -3,12 +3,12 @@ import { cn } from "@/lib/utils";
 export type BadgeTone = "neutral" | "accent" | "success" | "danger" | "warning" | "info";
 
 const tones: Record<BadgeTone, string> = {
-  neutral: "border-border bg-surface-raised text-text-secondary",
-  accent: "border-accent/30 bg-accent-muted text-accent",
-  success: "border-success/30 bg-success/10 text-success",
-  danger: "border-danger/40 bg-danger/10 text-danger",
-  warning: "border-warning/30 bg-warning/10 text-warning",
-  info: "border-info/30 bg-info/10 text-info",
+  neutral: "border-[#DCE4EF] bg-[#F7F9FC] text-[#334155]",
+  accent: "border-[#1447E6]/25 bg-[#EEF4FF] text-[#1447E6]",
+  success: "border-[#059669]/25 bg-[#ECFDF5] text-[#059669]",
+  danger: "border-[#E11D48]/25 bg-[#FFF1F2] text-[#E11D48]",
+  warning: "border-[#D97706]/25 bg-[#FFFBEB] text-[#B45309]",
+  info: "border-[#2563EB]/25 bg-[#EFF6FF] text-[#1D4ED8]",
 };
 
 const roleTones: Record<string, BadgeTone> = {
@@ -31,7 +31,7 @@ export function Badge({
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-medium capitalize",
+        "inline-flex items-center rounded-[6px] border px-2 py-0.5 text-[12px] font-medium capitalize",
         tones[resolved],
         className,
       )}
@@ -52,10 +52,10 @@ export function StatusDot({
   className?: string;
 }) {
   return (
-    <span className={cn("inline-flex items-center gap-1.5 text-[13px]", className)}>
+    <span className={cn("inline-flex items-center gap-2 text-[14px] text-[#091124]", className)}>
       <span
         aria-hidden="true"
-        className={cn("size-1.5 rounded-full", on ? "bg-success" : "bg-border-strong")}
+        className={cn("size-2 rounded-full", on ? "bg-[#059669]" : "bg-[#94A3B8]")}
       />
       {label}
     </span>
